@@ -51,6 +51,11 @@ Departures from the HIP 67522 recipe:
     weight the poor pixels); only spikes, V/N outliers, Pa beta/Br gamma and corrupted segments go.
   - Velocity grid -201.6..201.6 km/s in 1.8 km/s steps; B_l, N_l and FAPs over the target's window around
     the I centroid (LP 944-20: V spans +-60 km/s).
+  - LP 944-20 (J1228 through the 0.4" slit, R ~ 50 000): 3 km/s steps (Nyquist at 6 km/s resolution) and no
+    regularisation (--vstep / --regularization override the target's values). The recipe's 1.8 km/s with a
+    Tikhonov regularisation of 1 correlates neighbouring bins: their formal errors exceed the scatter (chi2_r
+    0.6 outside the line) while the first-moment errors, which ignore the correlations, came out 1.8x too small
+    (N_l of the 20 nods: chi2 48 for 20). Unregularised at 3 km/s: chi2_r 1.0 outside the line, N_l chi2 15/20.
   - B_l and N_l: I, V and N are divided by Ic_LSD, the continuum of the LSD I profile (the median of I at
     |v - vc| > CONT_V), as specpolFlow's calc_bz(norm='auto'), and vc is the centroid of max(1 - I/Ic_LSD, 0). The HIP 67522
     recipe divides by 1. For a late-M dwarf the LSD continuum sits ~4% below 1 (molecular lines and noise between the
@@ -63,7 +68,7 @@ read it as a Tikhonov regularisation of 1 x the mean diagonal, as in the HIP 675
 
 Usage: uv run lsd_bd.py [--target all|LP944-20|LSRJ1835|SIMP0136] [--sel t2500g4.5.sel]
                         [--steps mask,inputs,run,collect] [--jobs 8] [--exclude H,He,Na,K,Ca]
-                        [--window KMS] [--out DIR] [--sets GLOB]
+                        [--window KMS] [--out DIR] [--sets GLOB] [--vstep KMS] [--regularization R]
 e.g.   uv run lsd_bd.py                                                         (all targets)
        uv run lsd_bd.py --target LP944-20 --exclude H,He --out LP944-20_withK       (keep K I, Ca I)
        uv run lsd_bd.py --target LP944-20 --steps collect --window 100          (only recompute B_l etc.)
@@ -89,9 +94,10 @@ OUT = HERE
 LSD_CMD = 'pylsd'                       # ~/research/pyLSD; drop-in for iLSD/jLSD config files
 C = 299792.458
 
-# targets: set directories in data/, radial velocity (SIMBAD, km/s), half-width of the B_l window (km/s)
+# targets: set directories in data/, radial velocity (SIMBAD, km/s), half-width of the B_l window (km/s);
+# LSD velocity step (km/s) and regularisation where they differ from VSTEP and REGULARIZATION
 TARGETS = {
-    'LP944-20': dict(sets='LP_944-20_J1228_*', rv=7.43, window=80.0),
+    'LP944-20': dict(sets='LP_944-20_J1228_*', rv=7.43, window=80.0, vstep=3.0, regularization=0.0),
     'LSRJ1835': dict(sets='LSR_J1835+3259_K2166_*', rv=8.4, window=90.0),
     'SIMP0136': dict(sets='SIMP_J013656.5+093347.3_K2166_*', rv=11.5, window=90.0),
 }
@@ -117,7 +123,8 @@ MAX_ERR_SCALE = 5.0
 VN_MAX = 1.5
 EXCLUDE_LINES = [(12821.59, 200.0), (21661.2, 200.0)]   # Paschen beta, Brackett gamma: vacuum A, half-width km/s
 
-# LSD configuration
+# LSD configuration (defaults; per target in TARGETS, or --vstep and --regularization)
+VSTEP = 1.8                              # km/s
 VRANGE = '-201.6, 201.6, 1.8,'           # a whole number of steps, so the grid is symmetric and has v = 0
 REGULARIZATION = 1
 
@@ -423,7 +430,7 @@ def write_inputs(fn, sel):
                 fh.write(f"'stokes{k}.ascii'\t\t\tobserved spectrum\n'{lin}'\t\t\tline list\n"
                          f"{VRANGE}\t\t\tminimum and maximum velocity, step\n"
                          f"{0 if k == 'I' else 1}\t\t\t1 for polarization spectra, 0 for intensity\n"
-                         f"{REGULARIZATION}\n")
+                         f"{REGULARIZATION:g}\n")
         info[nod] = {'mjd': mjd, 'berv': berv, 'pixels': int(len(wl)), 'segments': nused}
         print(f'{name} nod {nod}: BERV {berv:+6.2f} km/s, {len(wl)} pixels from {nused}/{len(segments)} segments')
 
@@ -642,7 +649,12 @@ def data_range(files):
 
 def run_target(key, args):
     global OUT, EXCLUDE_ELEMENTS, LINE_HALF, RV_STAR, WMIN, WMAX, SKY_WMIN, SKY_WMAX, FULL, MIN_KEEP, MIN_SNR, VIPERE
+    global VRANGE, REGULARIZATION
     tgt = TARGETS[key]
+    vstep = args.vstep if args.vstep is not None else tgt.get('vstep', VSTEP)
+    n = int(201.6 / vstep + 1e-6)                        # whole steps within +-201.6 km/s, symmetric about v = 0
+    VRANGE = f'{-n * vstep:.1f}, {n * vstep:.1f}, {vstep:g},'
+    REGULARIZATION = args.regularization if args.regularization is not None else tgt.get('regularization', 1.0)
     FULL = args.full
     VIPERE = args.vipere
     if FULL:
@@ -694,6 +706,12 @@ def main():
                     help='divide I by the vipere telluric model (tell_vipere.py) and mask only its deep cores')
     ap.add_argument('--window', type=float, default=None,
                     help="half-width (km/s) of the line region (default: the target's)")
+    ap.add_argument('--vstep', type=float, default=None,
+                    help="LSD velocity step, km/s (default: the target's, else 1.8; the grid spans the whole steps "
+                         "within +-201.6 km/s)")
+    ap.add_argument('--regularization', type=float, default=None,
+                    help="Tikhonov regularisation, line 5 of the pyLSD cfg (default: the target's, else 1: 1 x the "
+                         "mean diagonal; 0: none)")
     args = ap.parse_args()
     keys = list(TARGETS) if args.target == 'all' else [args.target]
     if len(keys) > 1 and (args.out or args.sets):

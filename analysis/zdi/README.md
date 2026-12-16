@@ -1,0 +1,98 @@
+# Zeeman-Doppler imaging of LP 944-20 with ZDIpy-UR
+
+Map of the large-scale field from the 20 per-nod Stokes V LSD profiles of the letter (`../lsd/LP944-20_vipere/`).
+
+## Code
+
+ZDIpy-UR v0.5.0: C. P. Folsom's ZDIpy (Python 3, maximum entropy after Skilling & Bryan 1984, `core/memSimple3.py`)
+merged in January 2026 with the Unno-Rachkovsky local profiles of his older Python-2 ZDI-UR
+(`core/lineprofileUnnoR.py`). It was never on disk outside `~/research/RULup` (analysis/ZDIUR, deleted in 323ca0e).
+Restored here unchanged from **commit a5d2f87 (2026-01-12)**, the last version with the MEM fitter. b50fb21 and
+f9a6bb3 replaced it by Tikhonov (L-BFGS-B) and Levenberg-Marquardt fitters, and 8c0a2d5 removed MEM; the UR line
+profile is the same in all of them. Files: `zdipy.py`, `core/`, `utils/`, `plotBright.py`, `plotIV.py`, `plotMag.py`,
+`comp-ana.py`, `LICENSE`, `pyproject.toml`, `requirements.txt`, and the package's own README as `README_ZDIpy-UR.md`;
+`config_RULup_reference.yaml` is the RU Lup config of that commit, for the key names.
+
+Run from this folder: `python3 zdipy.py --config config_lp944.yaml --outdir runs/<name>` (Python 3 with numpy, scipy,
+pyyaml and joblib; `setup_lp944.py` also needs astropy). About 1.5 s per iteration for 3448 cells, 20 profiles and
+lmax 5: `runs/quick` takes about 15 s.
+
+## Set-up (`setup_lp944.py`, with `lsd_profiles.py`)
+
+- Data: the 20 per-nod LSD profiles (the polarimetric sequences, nods A and B of the ten nodding cycles; 3 km/s
+  steps, no regularisation), I, V and N divided by the continuum of each profile's own LSD Stokes I (Ic_LSD, as for
+  B_l), in the rest frame v - 4.7 km/s (the centroid of the combined I, read from `summary.txt`), window +-60 km/s
+  (40 bins), as Donati-format `.lsd` files in `data/`. One error per profile, the median in the window, not
+  rescaled: the null profiles have chi2_r = 1.00 with them. (The first version used the regularised 1.8 km/s
+  profiles, whose correlated bins needed the V and N errors divided by 1.26 to bring the nulls from 0.63 to 1.)
+- Phases: P = 3.8411 h, T0 = BJD_TDB 2461002.5490, the middle of the first sequence
+  (`../lsd/LP944-20_vipere/phase/phases.json`). ZDIpy has no phase smearing, so each nod is placed at the middle of
+  its four exposures, which span 0.09 (300 s) or 0.13 (450 s) of a rotation. The nodding cycles cover 80 % of the
+  rotation, but nine of the ten are centred between phases 0.96 and 0.32; only the 2025-11-24 01:51 cycle samples
+  0.45-0.63, and 0.63-0.83 is not observed.
+- Star: i 55 deg (Doppler imaging, Barnes et al. 2015), v sin i 30.8 km/s, solid body, 52 colatitude rings
+  (3448 cells), uniform brightness, V only.
+- Field: lmax 5, entropy slope 1000, chi2 target 1.05 (see below), test_aim 1e-4. Geometry **PotTor** (beta = alpha: potential
+  poloidal + toroidal) by default; **Full** (alpha, beta, gamma free) as a check, where the entropy pulls beta to 0.
+- Line (`calibrate_zdipy.py`, `calib/`): Doppler width 4.5 km/s and damping 3.0 (lorentz_width 13.5 km/s), limb
+  darkening 0.4 (beta 0.67), g 1.315, lambda0 1246.024 nm (the means of the LSD mask), R 47 000, and the line
+  strength kL = 15.755 fitted to the core of the mean I (|v| <= 30 km/s): chi2_r 2.5. The mean I is V-shaped and
+  asymmetric (red wing to +55 km/s, blue pedestal: blends), and only broad, damping-dominated local profiles fit it:
+  the (width, damping) pairs form a valley, chi2_r 2.0-2.5 for 3.5/5, 4.5/3, 5.5/3, 6.5/2-3 and 8/2
+  (`calib/calibration.txt`). The widths 4.5 km/s and 3.0 were adopted from the earlier zdipot map (see History).
+- Target chi2_r 1.05. With these errors V gives chi2_r 1.60 without field, and 800 points of noise alone 1.00 +-
+  0.05. PotTor maps for a range of targets (max 100 iterations): 1.15: entropy -326, <|B|> 366 G; 1.10: -528,
+  474 G; 1.06: -934, 623 G; 1.05: -1159, 680 G (6 iterations); 1.04: -1539, 754 G; 1.03: -2322, 862 G; 1.02:
+  -4310, 1034 G; 1.01: -9389, 1344 G (38 iterations); 1.00: no convergence in 40 iterations (test 0.013),
+  1.9 kG. Below 1.05 the entropy cost of each further 0.01 doubles while the field grows by fitting noise.
+
+Quirks of ZDIpy-UR found on the way (not changed in the code):
+- `auto_estimate_strength` matches the equivalent width over the whole synthesis range, so the damping wings beyond
+  +-60 km/s take part of it and the core comes out too shallow (chi2_r 12.9 on the regularised profiles of the
+  first version): hence the calibrated kL.
+- main()'s `--gauss-width` / `--lorentz-width` overrides store lorentz_width in km/s where lineData expects
+  lorentz/gauss; set widths in the config (or `par.lineProfile`), as calibrate_zdipy.py does.
+- `filling_factor_I` is read but never used (Stokes I always sees the full field); `filling_factor_V` only divides
+  the Zeeman splitting. Neither matters for V-only fits with f_V = 1.
+
+## Results
+
+| Run | iterations (time) | dipole B_p | tilt, longitude | <\|B\|> | max \|B\| | poloidal | axisymmetric | dipole share | model / observed B_l |
+|---|---|---|---|---|---|---|---|---|---|
+| PotTor, `runs/quick` | 6 | 934 G | 11.5 deg, 328 deg | 680 G | 1073 G | 98 % | 96 % | 92 % of poloidal | +184 / +245 G |
+| Full, `runs/quick_full` | 5 | 506 G | 12.5 deg, 316 deg | 287 G | 546 G | 97 % | 94 % | 97 % of poloidal | +185 / +245 G |
+
+Both reach chi2_r = 1.05 (1.60 without field). Diagnostics from `comp-ana.py` (run in the run folder), B_l from
+`bl_model_zdipy.py` (first moment over +-60 km/s; the letter's +268 G is over +-80 km/s). Stokes V fits
+(`plot_stokesV_zdipy.py runs/quick` -> `figures/stokesIV_quick.png`): the worst nod is at cycle 0.23 (chi2_r 1.60;
+observed B_l +444 +- 70 G). `runs/smoke` was the first short test (regularised profiles of the first version), and
+`runs/mean_check` is the line model on the mean profile (`config_mean.yaml`, no fit).
+
+The field is a dipole of 0.93 kG, tilted by 11.5 deg towards longitude 328 deg, positive at the visible pole, mostly
+poloidal and axisymmetric, as in the first version (regularised profiles at chi2_r 1.000: 939 G and 506 G). The
+model recovers 75 % of the observed B_l, as usual for maximum-entropy maps, so the field strengths are lower limits. The strength depends on the assumed poloidal geometry (0.5 kG
+when the meridional field is left free and penalised), which a ZDI paper has to state; the topology does not.
+
+## Files
+
+| File | What it does |
+|---|---|
+| `lsd_profiles.py` | reads the LSD profiles of `../lsd/LP944-20_vipere/`: normalisation, rest frame, window, ephemeris and nod timing |
+| `setup_lp944.py` | writes `data/*.lsd`, `config_lp944.yaml` (20 nods, PotTor) and `config_mean.yaml`; `--geometry Full -o config_full.yaml` for the check |
+| `calibrate_zdipy.py` | line-model calibration on the mean I -> `calib/calibration.{txt,png}` |
+| `bl_model_zdipy.py` | B_l of the observed and model V, per nod and combined |
+| `plot_stokesV_zdipy.py` | observed and model I and V -> `figures/stokesIV_<run>.{pdf,png}`; `--letter` -> `../../paper/figures/lp944_zdipy_fits.pdf` (the letter's Fig. 3, in the style of the RU Lup paper) |
+| `plot_hammer.py` | field maps in Hammer projection (ZDIpy's `utils/plotMagHammer.py`) -> `figures/hammer_<run>.{png,pdf}`; `--letter` -> `../../paper/figures/lp944_zdipy_hammer.pdf` |
+
+## History
+
+ZDIpy-UR started (2026-12-15) as a cross-check of a first map made with zdipot, a Python version of J.-F. Donati's
+ZDI code, with the same data, i, v sin i, lmax and S/N factor; the line widths and the PotTor geometry were chosen
+to match it. That map was in Appendix B of the letter (Figs. B.1 and B.2) until 2026-12-16; zdipot is not in
+this repository (it stays in `~/playzone/bd/zdi/`, its figures in `~/playzone/bd/letter/figures/`). On the same grid the two maps correlated at +0.98 (radial), +0.94 (meridional)
+and +0.89 (azimuthal), with a dipole of 0.90 kG tilted by 12 deg for zdipot.
+
+On 2026-12-16 the letter's LSD changed to 3 km/s steps without regularisation (R ~ 50 000 with the 0.4" slit; the
+regularised 1.8 km/s profiles had correlated bins, formal errors 1.27x too large per bin and first-moment errors
+1.8x too small). The ZDI was redone on those profiles: errors no longer rescaled, centroid +4.7 km/s, kL
+recalibrated (15.823 -> 15.755), and the chi2 target raised from 1.00 to 1.05 (Set-up). The maps changed little.

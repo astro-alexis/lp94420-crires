@@ -1,13 +1,12 @@
 stokesI.ascii:  42286 wavelength points
 ../../masks/t2500g4.5.sel_atmo_I.lin:    105 x 1 line weights
 Observations are interpreted as intensity
-   225 velocity points in LSD profile from -201.6 to  201.6 km/s
-Regularization parameter=1.00E+00
- 19970 points are used,  22316 are removed
+   135 velocity points in LSD profile from -201.0 to  201.0 km/s
+ 19929 points are used,  22357 are removed
     91 lines are used in line-pattern matrix
 Mean weight for LSD profile # 1:  1.0055E+00
-Maximum matrix inversion errors:   1.7764E-15  2.2612E-16
+Maximum matrix inversion errors:   1.5543E-15  2.1980E-16
   0.0 seconds to compute LSD profiles
-MSD=1.2041E-01, MaxDev=2.4163E+01, reduced chi2=1.0360E+02
-LSD error bars are scaled by sqrt(chi2)=1.0178E+01
-Average S/N of LSD profile:    172
+MSD=1.2048E-01, MaxDev=2.4443E+01, reduced chi2=1.0325E+02
+LSD error bars are scaled by sqrt(chi2)=1.0161E+01
+Average S/N of LSD profile:    128

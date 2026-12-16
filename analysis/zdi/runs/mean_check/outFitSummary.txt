@@ -1,0 +1,1 @@
+it   0  entropy       0.00000  chi2        nan  Test   1.000000 meanBright  1.0000000 meanSpot  0.0000000 meanMag     0.0000

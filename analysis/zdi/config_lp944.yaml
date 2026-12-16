@@ -1,0 +1,110 @@
+# LP 944-20 ZDIpy-UR (setup_lp944.py ): 20 nod profiles
+stellar:
+  inclination: 55.0
+  vsini: 30.8
+  period: 0.16004583333333333
+  dOmega: 0.0
+  mass: 0.0
+  radius: 0.0
+grid:
+  num_rings: 52
+fitting:
+  target_type: chi2
+  target_value: 1.05
+  max_iterations: 40
+  test_aim: 0.0001
+magnetic:
+  fit: 1
+  lmax: 5
+  entropy_slope: 1000.0
+  geometry: PotTor
+  init_from_file: 0
+  init_file: outMagCoeff.dat
+brightness:
+  fit: 0
+  chi2_scaling: 1.0
+  entropy_scaling: 1.0
+  entropy_type: 1
+  default_brightness: 1.0
+  limiting_brightness: 1.01
+  init_from_file: 0
+  init_file: outBrightMap.dat
+line:
+  auto_estimate_strength: 0
+  resolution: 47000.0
+  velocity_start: -60.0
+  velocity_end: 60.0
+  profile:
+    wavelength: 1246.024
+    strength: 15.755
+    gauss_width: 4.5
+    lorentz_width: 13.5
+    lande_g: 1.315
+    limb_darkening: 0.4
+    gravity_darkening: 0.0
+    beta: 0.0
+    filling_factor_I: 1.0
+    filling_factor_V: 1.0
+observations:
+  jd_cycle_zero: 2461002.549024681
+  profiles:
+  - filename: data/20251123T004322_s0_A.lsd
+    julian_date: 2461002.541741
+    center_velocity: 0.0
+  - filename: data/20251123T004322_s0_B.lsd
+    julian_date: 2461002.556307
+    center_velocity: 0.0
+  - filename: data/20251123T012547_s0_A.lsd
+    julian_date: 2461002.57103
+    center_velocity: 0.0
+  - filename: data/20251123T012547_s0_B.lsd
+    julian_date: 2461002.585582
+    center_velocity: 0.0
+  - filename: data/20251124T004851_s0_A.lsd
+    julian_date: 2461003.548991
+    center_velocity: 0.0
+  - filename: data/20251124T004851_s0_B.lsd
+    julian_date: 2461003.570485
+    center_velocity: 0.0
+  - filename: data/20251124T015114_s0_A.lsd
+    julian_date: 2461003.588686
+    center_velocity: 0.0
+  - filename: data/20251124T015114_s0_B.lsd
+    julian_date: 2461003.603244
+    center_velocity: 0.0
+  - filename: data/20251126T055954_s0_A.lsd
+    julian_date: 2461005.761472
+    center_velocity: 0.0
+  - filename: data/20251126T055954_s0_B.lsd
+    julian_date: 2461005.776029
+    center_velocity: 0.0
+  - filename: data/20251126T064218_s0_A.lsd
+    julian_date: 2461005.790752
+    center_velocity: 0.0
+  - filename: data/20251126T064218_s0_B.lsd
+    julian_date: 2461005.805301
+    center_velocity: 0.0
+  - filename: data/20251130T012436_s0_A.lsd
+    julian_date: 2461009.573672
+    center_velocity: 0.0
+  - filename: data/20251130T012436_s0_B.lsd
+    julian_date: 2461009.59517
+    center_velocity: 0.0
+  - filename: data/20251130T022659_s0_A.lsd
+    julian_date: 2461009.613339
+    center_velocity: 0.0
+  - filename: data/20251130T022659_s0_B.lsd
+    julian_date: 2461009.627911
+    center_velocity: 0.0
+  - filename: data/20251203T022456_s0_A.lsd
+    julian_date: 2461012.615485
+    center_velocity: 0.0
+  - filename: data/20251203T022456_s0_B.lsd
+    julian_date: 2461012.636989
+    center_velocity: 0.0
+  - filename: data/20251203T032722_s0_A.lsd
+    julian_date: 2461012.655192
+    center_velocity: 0.0
+  - filename: data/20251203T032722_s0_B.lsd
+    julian_date: 2461012.669772
+    center_velocity: 0.0

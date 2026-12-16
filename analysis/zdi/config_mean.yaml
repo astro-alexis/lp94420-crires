@@ -1,0 +1,53 @@
+# LP 944-20 ZDIpy-UR line-model check: the mean profile, zero field, no fit
+stellar:
+  inclination: 55.0
+  vsini: 30.8
+  period: 0.16004583333333333
+  dOmega: 0.0
+  mass: 0.0
+  radius: 0.0
+grid:
+  num_rings: 52
+fitting:
+  target_type: chi2
+  target_value: 1.05
+  max_iterations: 0
+  test_aim: 0.0001
+magnetic:
+  fit: 0
+  lmax: 5
+  entropy_slope: 1000.0
+  geometry: PotTor
+  init_from_file: 0
+  init_file: outMagCoeff.dat
+brightness:
+  fit: 0
+  chi2_scaling: 1.0
+  entropy_scaling: 1.0
+  entropy_type: 1
+  default_brightness: 1.0
+  limiting_brightness: 1.01
+  init_from_file: 0
+  init_file: outBrightMap.dat
+line:
+  auto_estimate_strength: 1
+  resolution: 47000.0
+  velocity_start: -60.0
+  velocity_end: 60.0
+  profile:
+    wavelength: 1246.024
+    strength: 2.0
+    gauss_width: 4.5
+    lorentz_width: 13.5
+    lande_g: 1.315
+    limb_darkening: 0.4
+    gravity_darkening: 0.0
+    beta: 0.0
+    filling_factor_I: 1.0
+    filling_factor_V: 1.0
+observations:
+  jd_cycle_zero: 2461002.549024681
+  profiles:
+  - filename: data/mean.lsd
+    julian_date: 2461002.549024681
+    center_velocity: 0.0

@@ -1,0 +1,139 @@
+brightness:
+  chi2_scaling: 1.0
+  default_brightness: 1.0
+  entropy_scaling: 1.0
+  entropy_type: 1
+  fit: true
+  init_file: outBrightMap.dat
+  init_from_file: false
+  limiting_brightness: 1.01
+fitting:
+  max_iterations: 20000
+  target_type: chi2
+  target_value: 1.5
+  test_aim: 0.5
+grid:
+  num_rings: 60
+line:
+  auto_estimate_strength: true
+  profile:
+    beta: 0.0
+    filling_factor_I: 0.8
+    filling_factor_V: 0.2
+    gauss_width: 4.0
+    gravity_darkening: 0.0
+    lande_g: 1.266
+    limb_darkening: 0.3
+    lorentz_width: 4
+    strength: 3
+    wavelength: 1659.47
+  resolution: 70000.0
+  velocity_end: 35.0
+  velocity_start: -35.0
+magnetic:
+  entropy_slope: 1000.0
+  fit: true
+  geometry: PotTor
+  init_file: outMagCoeff.dat
+  init_from_file: false
+  lmax: 10
+observations:
+  jd_cycle_zero: 2459384.80911
+  profiles:
+  - center_velocity: 0.0
+    filename: LSDprof_RULup/2618204.lsd
+    julian_date: 2459384.80911
+  - center_velocity: 0.0
+    filename: LSDprof_RULup/2618381.lsd
+    julian_date: 2459385.807026
+  - center_velocity: 0.0
+    filename: LSDprof_RULup/2618584.lsd
+    julian_date: 2459386.804619
+  - center_velocity: 0.0
+    filename: LSDprof_RULup/2618978.lsd
+    julian_date: 2459388.802481
+  - center_velocity: 0.0
+    filename: LSDprof_RULup/2619185.lsd
+    julian_date: 2459389.819796
+  - center_velocity: 0.0
+    filename: LSDprof_RULup/2619501.lsd
+    julian_date: 2459390.831658
+  - center_velocity: 0.0
+    filename: LSDprof_RULup/2619700.lsd
+    julian_date: 2459391.847109
+  - center_velocity: 0.0
+    filename: LSDprof_RULup/2619889.lsd
+    julian_date: 2459392.811116
+  - center_velocity: 0.0
+    filename: LSDprof_RULup/2620076.lsd
+    julian_date: 2459393.796496
+  - center_velocity: 0.0
+    filename: LSDprof_RULup/2620263.lsd
+    julian_date: 2459394.799554
+  - center_velocity: 0.0
+    filename: LSDprof_RULup/2620473.lsd
+    julian_date: 2459395.791753
+  - center_velocity: 0.0
+    filename: LSDprof_RULup/2620675.lsd
+    julian_date: 2459396.800839
+  - center_velocity: 0.0
+    filename: LSDprof_RULup/2620885.lsd
+    julian_date: 2459397.802281
+  - center_velocity: 0.0
+    filename: LSDprof_RULup/2623349.lsd
+    julian_date: 2459412.791993
+  - center_velocity: 0.0
+    filename: LSDprof_RULup/2623544.lsd
+    julian_date: 2459413.816842
+  - center_velocity: 0.0
+    filename: LSDprof_RULup/2623750.lsd
+    julian_date: 2459414.773631
+  - center_velocity: 0.0
+    filename: LSDprof_RULup/2624682.lsd
+    julian_date: 2459420.789313
+  - center_velocity: 0.0
+    filename: LSDprof_RULup/2629567.lsd
+    julian_date: 2459439.727074
+  - center_velocity: 0.0
+    filename: LSDprof_RULup/2629767.lsd
+    julian_date: 2459440.724341
+  - center_velocity: 0.0
+    filename: LSDprof_RULup/2629996.lsd
+    julian_date: 2459441.723628
+  - center_velocity: 0.0
+    filename: LSDprof_RULup/2630337.lsd
+    julian_date: 2459442.723712
+  - center_velocity: 0.0
+    filename: LSDprof_RULup/2630590.lsd
+    julian_date: 2459443.72226
+  - center_velocity: 0.0
+    filename: LSDprof_RULup/2630820.lsd
+    julian_date: 2459444.722237
+  - center_velocity: 0.0
+    filename: LSDprof_RULup/2631136.lsd
+    julian_date: 2459445.727877
+  - center_velocity: 0.0
+    filename: LSDprof_RULup/2631476.lsd
+    julian_date: 2459446.723357
+  - center_velocity: 0.0
+    filename: LSDprof_RULup/2631685.lsd
+    julian_date: 2459447.721309
+  - center_velocity: 0.0
+    filename: LSDprof_RULup/2631912.lsd
+    julian_date: 2459448.721732
+  - center_velocity: 0.0
+    filename: LSDprof_RULup/2632143.lsd
+    julian_date: 2459449.719588
+  - center_velocity: 0.0
+    filename: LSDprof_RULup/2632649.lsd
+    julian_date: 2459451.718399
+  - center_velocity: 0.0
+    filename: LSDprof_RULup/2632871.lsd
+    julian_date: 2459452.717812
+stellar:
+  dOmega: 0.0
+  inclination: 24.0
+  mass: 0.0
+  period: 3.635
+  radius: 0.0
+  vsini: 8.5

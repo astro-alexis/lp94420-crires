@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+
+# LaTeX build products (compile.sh deletes them after a successful build)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+
+# Large files: data/ is 309 MB (179 MB of reduced spectra, 130 MB of vipere fits), and the LSD input spectra are
+# 101 MB. Uncomment to keep them out of git (or track *.fits with git-lfs instead):
+# data/
+# analysis/lsd/LP944-20_vipere/LP_944-20_J1228_*/[AB]/stokes?.ascii
+
+# ZDIpy-UR by-products, rewritten by every run: the model written next to each input profile (from whichever run
+# was last; each run's own models are runs/<name>/outLineModels.dat), and calibrate_zdipy.py's scratch run
+analysis/zdi/data/*.model
+analysis/zdi/calib/tmp/
