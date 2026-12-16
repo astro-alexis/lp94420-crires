@@ -1,0 +1,136 @@
+\documentclass[letter]{aa}
+
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{todonotes}
+\presetkeys{todonotes}{inline}{}   % aa.cls leaves no margin for notes; [disable] hides them all
+\usepackage{txfonts}
+\usepackage[
+   colorlinks=true,
+   citecolor=blue,
+   linkcolor=blue,
+   urlcolor=blue
+]{hyperref}
+
+
+\begin{document}
+
+\title{Mapping the large-scale magnetic field on the brown dwarf LP~944-20 from CRIRES$^+$ near-infrared spectropolarimetry}
+
+\titlerunning{The magnetic field of LP~944-20}
+\authorrunning{P. A. Miles-P\'aez et al.}
+
+\author{
+    P.~A.~Miles-P\'aez\inst{\ref{instCAB}}\fnmsep\thanks{These authors contributed equally to this work.}\fnmsep\corrauth{pamiles@cab.inta-csic.es}
+    \and A.~Lavail\inst{\ref{instIRAP}}\fnmsep\footnotemark[1]\fnmsep\corrauth{astro@lavail.net}
+    \and G. A. J.~Hussain\inst{\ref{instESA}}\email{gaitee.hussain@esa.int}
+    \and T.~Marquart\inst{\ref{instUU}}\email{thomas.marquart@astro.uu.se}
+}
+
+\institute{
+    Centro de Astrobiolog\'{\i}a, CSIC-INTA, Camino Bajo del Castillo s/n, 28692 Villanueva de la Ca\~nada, Madrid, Spain\label{instCAB}
+    \and Univ. de Toulouse, CNRS, IRAP, 14 avenue Belin, 31400 Toulouse, France\label{instIRAP}
+    \and Science Division, Directorate of Science, European Space Research and Technology Centre (ESA/ESTEC), Keplerlaan 1, 2201 AZ Noordwijk, The Netherlands\label{instESA}
+    \and Department of Physics and Astronomy, Uppsala University, Box 516, 751 20 Uppsala, Sweden\label{instUU}
+}
+
+\date{Received ... / Accepted ...}
+
+\abstract
+   {}
+   {}
+   {}
+   {}
+   {}
+
+   \keywords{brown dwarfs --
+             stars: magnetic field --
+             stars: individual: LP~944-20 --
+             techniques: polarimetric --
+             techniques: spectroscopic
+               }
+
+   \maketitle
+
+\section{Introduction}
+
+\section{Observations and data reduction}
+\label{sect:obs}
+
+LP~944-20 was observed with the CRIRES$^+$ near-infrared spectropolarimeter at the Unit Telescope 3 (UT3) of the Very Large Telescope \citep{Dorn2023} as part of ESO programme 116.2918 (PI: P.~Miles-P\'aez). Twenty circular polarization (Stokes~$V$) sequences were acquired in ten nodding cycles between 23 November and 3 December 2025 (Table~\ref{tab:sets}). Observations were taken in the J1228 wavelength setting, which covers 1.12--1.34\,$\mu$m in 25 wavelength segments. We used the 0.4\arcsec-wide slit yielding a spectral resolution of $R \approx 50\,000$, without adaptive optics. Each polarimetric sequence consists of four exposures in between which the angle of the polarimeter is swapped. We also used nodding: polarimetric sequences were alternated between two nodding positions on the slit (A and B) to facilitate data reduction and sky removal, each nodding cycle consisting of a sequence at A followed by one at B.
+
+\begin{figure}
+   \centering
+   \includegraphics[width=\linewidth]{figures/lp944_telluric.pdf}
+   \caption{Example of telluric correction with \texttt{vipere} in part of one spectrum of LP~944-20: Stokes~$I$ before (dashed orange) and after (solid blue) the telluric correction.}
+   \label{fig:telluric}
+\end{figure}
+
+We extracted the spectra with the ESO \texttt{cr2res} pipeline (v2.0.0) and derived the intensity (Stokes $I$), circularly polarized (Stokes $V$) and the null ($N$) spectrum for each polarimetric sequence using the ratio method. The median signal-to-noise ratio of the intensity is 32--75 per pixel. Spectra were shifted to the rest frame of LP~944-20 with the barycentric correction of each polarimetric sequence and a radial velocity of $7.43 \pm 0.72$\,km\,s$^{-1}$ \citep{Faherty2016}.
+
+We modelled the telluric absorption in the intensity spectra with \texttt{vipere}, an adaptation of the forward-modelling code \texttt{viper} \citep{Zechmeister2021,Kohler2025}, fitting all segments jointly against a flat stellar spectrum, and divided the intensity by the fitted transmission (Fig.~\ref{fig:telluric}). Pixels where the transmission falls below 0.5 were masked. We checked each fit against the SkyCalc transmission \citep{Noll2012,Jones2013} for the highest airmass and water vapour of each nodding cycle; in the 73 of the 500 segments of the 20 polarimetric sequences where the fit failed, mostly the 1.12\,$\mu$m water band, the 1.27\,$\mu$m O$_2$ band and the cores of the K\,{\sc i} 1.177\,$\mu$m lines, we instead masked the telluric lines deeper than 5\% in the SkyCalc model.
+
+
+
+\section{Least-squares deconvolution}
+\label{sect:lsd}
+
+We built the line mask from a VALD3 \citep{Ryabchikova2015} ``extract stellar'' request with a MARCS model atmosphere \citep{Gustafsson2008} of $T_{\rm eff} = 2500$\,K, $\log g = 4.5$ and solar metallicity. We kept atomic lines deeper than 2\% of the continuum with a known effective Land\'e factor. We excluded the lines of H, He, Na, K and Ca. The  resulting line mask has 105 lines with a mean wavelength $\lambda = 1246$\,nm and mean effective Land\'e factor $g_{\textrm{eff}} = 1.315$. Spectral lines in the mask are weighted by their depth $d$ for Stokes~$I$, and by $d \lambda g_{\textrm{eff}}$ for Stokes~$V$ and $N$.
+
+We computed the least-squares deconvolution \citep[LSD;][]{Donati1997} profiles following \citet{Kochukhov2010}, on a velocity grid of 3\,km\,s$^{-1}$, half the resolution element, and without regularisation, so that the velocity bins are independent and their uncertainties match the scatter of the profiles. We computed the longitudinal field from the first moment of $V$ \citep{Donati1997},
+\begin{equation}
+B_\ell = -2.14 \times 10^{11}\, \frac{\int (v - v_c)\, V(v)\, {\rm d}v}{\lambda_0\, g_0\, c \int [I_c - I(v)]\, {\rm d}v},
+\end{equation}
+with $\lambda_0$ in nm, $v$ and $c$ in km\,s$^{-1}$ and $B_\ell$ in G, over $\pm 80$\,km\,s$^{-1}$ around the line centre $v_c$ of $I_c - I$. We assessed the detection of a signal with the false-alarm probability (FAP) of $V$ within the same window, classifying it as definite (DD) below $10^{-5}$, marginal (MD) between $10^{-5}$ and $10^{-3}$, and as a non-detection (ND) otherwise \citep{Donati1997}.
+
+\begin{figure}
+   \centering
+   \includegraphics[width=0.9\linewidth]{figures/lp944_lsd_mean.pdf}
+   \caption{LSD profiles of LP~944-20 averaging the 20 polarimetric sequences: Stokes~$I$ (top), $V$ (middle) and null $N$ (bottom), relative to the continuum $I_c$ of the Stokes~$I$ profile, with their $1\sigma$ uncertainties. The grey band is the window used for $B_\ell$  and the FAP.}
+   \label{fig:mean}
+\end{figure}
+
+\section{Results}
+\label{sect:results}
+
+Fig.~\ref{fig:mean} shows the LSD $IVN$ profiles of the 20 polarimetric sequences combined. Stokes~$V$ shows a typical antisymmetric Zeeman signature with an amplitude of about $10^{-3} \times I_c$. Among the individual polarimetric sequences (Fig.~\ref{fig:zdifits}, Table~\ref{tab:sets}), one is a definite detection, five are marginal and the 14 others are non-detections, but $B_\ell$ is positive in all 20, from $+32 \pm 118$ to $+641 \pm 255$\,G, and consistent with a constant value ($\chi^2 = 13.5$ for 19 degrees of freedom about the combined value).
+
+For a rotation period of $3.8411 \pm 0.0044$\,h \citep{Jano-Munoz2026}, the polarimetric sequences span 63 rotations and their phases are known to within 0.07 (Table~\ref{tab:sets}). Eighteen of them are centred between phases 0.89 and 0.38. 
+
+\begin{figure}
+   \centering
+   \includegraphics{figures/lp944_zdipy_fits.pdf}
+   \caption{Observed (purple) and ZDI model (green) Stokes~$I$ and $V$ LSD profiles of the 20 polarimetric sequences of LP 944-20, in time order from the top. The error bars left of the Stokes~$V$ profiles show the $\pm1\sigma$ uncertainty per 3\,km\,s$^{-1}$ velocity bin. The numbers on the right are rotation cycles from the middle of the first nodding cycle, for $P = 3.8411$\,h -- their fractional parts are rotational phases. }
+   \label{fig:zdifits}
+\end{figure}
+
+\begin{table*}
+\caption{Polarimetric sequences of LP~944-20 and their longitudinal fields.}
+\label{tab:sets}
+\centering
+\begin{tabular}{l c c c c c r c c}
+\hline\hline
+UT start & Nod & MJD & Phase & Exposures (s) & Airmass & $B_\ell$ (G) & FAP & Detection \\
+\hline
+\csname @@input\endcsname tab_sets.tex
+\hline
+All sequences & & & & & & $+268\pm24$ & $5.3\times10^{-75}$ & DD \\
+\hline
+\end{tabular}
+\tablefoot{Each polarimetric sequence is one nod position (A or B) of a nodding cycle. The MJD is the middle of its four exposures and the rotational phase their span, for $P = 3.8411$\,h \citep{Jano-Munoz2026} and phase 0 at the middle of the first nodding cycle (BJD$_{\rm TDB}$ 2461002.5490). $B_\ell$ and the FAP are computed over $\pm 80$\,km\,s$^{-1}$ around the Stokes~$I$ centroid, with the profiles of each polarimetric sequence normalised to the continuum of their Stokes~$I$ profile.}
+\end{table*}
+
+\section{Discussion and conclusions}
+\label{sect:disc}
+
+\section*{Data availability}
+The CRIRES$^+$ data are available from the ESO archive (programme 116.2918). 
+
+\begin{acknowledgements}
+Based on observations collected at the European Southern Observatory under ESO programme 116.2918.001, obtained from the ESO Science Archive Facility. This work has made use of the VALD database, operated at Uppsala University, the Institute of Astronomy RAS in Moscow, and the University of Vienna; of the SIMBAD database, operated at CDS, Strasbourg, France; of NASA's Astrophysics Data System; and of data from the European Space Agency mission \textit{Gaia}, processed by the \textit{Gaia} Data Processing and Analysis Consortium. We used NumPy \citep{Harris2020}, SciPy \citep{Virtanen2020}, Astropy \citep{AstropyCollaboration2022} and Matplotlib \citep{Hunter2007}. 
+\end{acknowledgements}
+
+\bibliographystyle{aa}
+\bibliography{lp944}
+
+\end{document}
