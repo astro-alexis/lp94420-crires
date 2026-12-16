@@ -93,9 +93,26 @@ with $\lambda_0$ in nm, $v$ and $c$ in km\,s$^{-1}$ and $B_\ell$ in G, over $\pm
 \section{Zeeman Doppler Imaging}
 \label{sect:zdi}
 
-Fig.~\ref{fig:mean} shows the LSD $IVN$ profiles of the 20 polarimetric sequences combined. Stokes~$V$ shows a typical antisymmetric Zeeman signature with an amplitude of about $10^{-3} \times I_c$. Among the individual polarimetric sequences (Fig.~\ref{fig:zdifits}, Table~\ref{tab:sets}), one is a definite detection, five are marginal and the 14 others are non-detections, but $B_\ell$ is positive in all 20, from $+32 \pm 118$ to $+641 \pm 255$\,G, and consistent with a constant value ($\chi^2 = 13.5$ for 19 degrees of freedom about the combined value).
+Fig.~\ref{fig:mean} shows the LSD $IVN$ profiles of the 20 polarimetric sequences combined. Stokes~$V$ shows a typical antisymmetric Zeeman signature with an amplitude of about $10^{-3} I_c$. Among the individual polarimetric sequences (Fig.~\ref{fig:zdifits}, Table~\ref{tab:sets}), one is a definite detection, five are marginal and the 14 others are non-detections. The mean longitudinal magnetic field $B_\ell$ is positive in all 20, from $+32 \pm 118$ to $+641 \pm 255$\,G.
 
 For a rotation period of $3.8411 \pm 0.0044$\,h \citep{Jano-Munoz2026}, the polarimetric sequences span 63 rotations and their phases are known to within 0.07 (Table~\ref{tab:sets}). Eighteen of them are centred between phases 0.89 and 0.38. 
+
+We reconstructed the large-scale magnetic field with Zeeman-Doppler imaging \citep[ZDI;][]{Semel1989,DonatiBrown1997}, which inverts the rotational modulation of the Stokes~$V$ profiles into a map of the vector field. We used a version of \texttt{ZDIpy} \citep{Folsom2018} that computes the local Stokes profiles with the Unno-Rachkovsky solution of the polarised radiative transfer equation in a Milne-Eddington atmosphere \citep{LandiDeglInnocenti2004}. The field is expanded in spherical harmonics up to $\ell_{\rm max} = 5$, as the sum of a potential poloidal and a toroidal component \citep{Donati2006}, and the code selects the map of maximum entropy \citep{Skilling1984} that fits the data at a target $\chi^2_{\rm r}$. We fitted the Stokes~$V$ profiles of the 20 polarimetric sequences within $\pm 60$\,km\,s$^{-1}$ of the line centre, each placed at the middle of its exposures, for $P = 3.8411$\,h, $i = 55^\circ$ and $v \sin i = 30.8$\,km\,s$^{-1}$ \citep{Barnes2015}, solid-body rotation and a uniform brightness. The local profile has the $\lambda_0$ and $g_{\textrm{eff}}$ of the line mask and a linear limb-darkening coefficient of 0.4; its Doppler width (4.5\,km\,s$^{-1}$), damping and strength are set to reproduce the core of the mean Stokes~$I$ profile. 
+
+The map of the large-scale magnetic field (Fig.~\ref{fig:zdimap}, Table~\ref{tab:zdi}) is dominated by a dipole with a polar strength of 0.93\,kG and a positive radial field at the visible pole, tilted by $11^\circ$ from the rotation axis towards phase 0.09. The field is 98\% poloidal and 96\% axisymmetric, the dipole carries 92\% of the poloidal energy, and the mean field strength over the surface is 0.68\,kG. 
+
+\begin{table}
+\caption{Properties of the large-scale magnetic field of LP~944-20 reconstructed with ZDI (Fig.~\ref{fig:zdimap}). $B_{\rm dip}$, $\beta$ and $\phi_{\rm dip}$ are the polar strength, obliquity and rotational phase of the dipole component; $B_{\rm max}$, $\langle B\rangle$ and $\langle B^2\rangle^{1/2}$ the maximum, mean and quadratic mean field strengths over the surface; $E_{\rm pol}$ and $E_{\rm tor}$ the fractions of the magnetic energy in the poloidal and toroidal components; $E_{\rm dip}$, $E_{\rm quad}$ and $E_{\rm oct}$ the fractions of the poloidal energy in the dipole, quadrupole and octupole; and $E_{\rm axi}$ the fraction of the poloidal and of the total energy in axisymmetric ($m = 0$) modes.}
+\label{tab:zdi}
+\centering
+\begin{tabular}{lc}
+\hline\hline
+Parameter & Value \\
+\hline
+\csname @@input\endcsname tab_zdi.tex
+\hline
+\end{tabular}
+\end{table}
 
 \begin{figure}
    \centering
@@ -104,21 +121,12 @@ For a rotation period of $3.8411 \pm 0.0044$\,h \citep{Jano-Munoz2026}, the pola
    \label{fig:zdifits}
 \end{figure}
 
-\begin{table*}
-\caption{Polarimetric sequences of LP~944-20 and their longitudinal fields.}
-\label{tab:sets}
-\centering
-\begin{tabular}{l c c c c c r c c}
-\hline\hline
-UT start & Nod & MJD & Phase & Exposures (s) & Airmass & $B_\ell$ (G) & FAP & Detection \\
-\hline
-\csname @@input\endcsname tab_sets.tex
-\hline
-All sequences & & & & & & $+268\pm24$ & $5.3\times10^{-75}$ & DD \\
-\hline
-\end{tabular}
-\tablefoot{Each polarimetric sequence is one nod position (A or B) of a nodding cycle. The MJD is the middle of its four exposures and the rotational phase their span, for $P = 3.8411$\,h \citep{Jano-Munoz2026} and phase 0 at the middle of the first nodding cycle (BJD$_{\rm TDB}$ 2461002.5490). $B_\ell$ and the FAP are computed over $\pm 80$\,km\,s$^{-1}$ around the Stokes~$I$ centroid.}
-\end{table*}
+\begin{figure*}
+   \sidecaption
+   \includegraphics[width=0.6\textwidth]{figures/lp944_zdipy_ortho.pdf}
+   \caption{Large-scale magnetic field of LP~944-20 reconstructed with ZDI, seen at an inclination of $55^\circ$ at rotational phases 0, 0.25, 0.5 and 0.75: radial (top), azimuthal (middle) and meridional (bottom) components. Positive values (red) denote a field directed outwards, in the direction of rotation and towards the visible pole, respectively. The star rotates from left to right; the cross marks the visible rotational pole, the bold line the equator and the faint lines latitudes $-30^\circ$, $+30^\circ$ and $+60^\circ$. Phases 0.63--0.83 were not observed.}
+   \label{fig:zdimap}
+\end{figure*}
 
 \section{Discussion and conclusions}
 \label{sect:disc}
@@ -132,5 +140,29 @@ Based on observations collected at the European Southern Observatory under ESO p
 
 \bibliographystyle{aa}
 \bibliography{lp944}
+
+\onecolumn
+\begin{appendix}
+\section{Log of observations}
+\label{app:sets}
+
+Table~\ref{tab:sets} lists the 20 polarimetric sequences of LP~944-20, with the longitudinal field and the detection category of their LSD profiles.
+
+\begin{table}[!h]
+\caption{Polarimetric sequences of LP~944-20 and their longitudinal fields.}
+\label{tab:sets}
+\centering
+\begin{tabular}{l c c c c c r c c}
+\hline\hline
+UT start & Nod & MJD & Phase & Exposures (s) & Airmass & $B_\ell$ (G) & FAP & Detection \\
+\hline
+\csname @@input\endcsname tab_sets.tex
+\hline
+All sequences & & & & & & $+268\pm24$ & $5.3\times10^{-75}$ & DD \\
+\hline
+\end{tabular}
+\tablefoot{Each polarimetric sequence is one nod position (A or B) of a nodding cycle. The MJD is the middle of its four exposures and the rotational phase their span, for $P = 3.8411$\,h \citep{Jano-Munoz2026} and phase 0 at the middle of the first nodding cycle (BJD$_{\rm TDB}$ 2461002.5490). $B_\ell$ and the FAP are computed over $\pm 80$\,km\,s$^{-1}$ around the Stokes~$I$ centroid.}
+\end{table}
+\end{appendix}
 
 \end{document}
