@@ -19,6 +19,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib import cm
+from matplotlib.ticker import AutoMinorLocator
 from matplotlib.transforms import blended_transform_factory
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -60,6 +61,7 @@ def plot_letter(obs, cyc, mod, out, vamp, offset):
                      clip_on=False, transform=tr)
         for ax in (axI, axV):
             ax.set_xlim(-VLIM, VLIM)
+            ax.xaxis.set_minor_locator(AutoMinorLocator())   # x only: the y axes carry no ticks
         axV.set_ylim(-(len(cyc) - 1) * offset - 0.1, 0.1)
         for ax in (axI, axV):
             ax.set_xlabel('Velocity [km s$^{-1}$]')

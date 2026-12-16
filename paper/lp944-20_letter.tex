@@ -68,18 +68,18 @@ LP~944-20 was observed with the CRIRES$^+$ near-infrared spectropolarimeter at t
 
 We extracted the spectra with the ESO \texttt{cr2res} pipeline (v2.0.0) and derived the intensity (Stokes $I$), circularly polarized (Stokes $V$) and the null ($N$) spectrum for each polarimetric sequence using the ratio method. The median signal-to-noise ratio of the intensity is 32--75 per pixel. Spectra were shifted to the rest frame of LP~944-20 with the barycentric correction of each polarimetric sequence and a radial velocity of $7.43 \pm 0.72$\,km\,s$^{-1}$ \citep{Faherty2016}.
 
-We modelled the telluric absorption in the intensity spectra with \texttt{vipere}\footnote{\url{https://git.astro.lavail.net/alexis/vipere}}, an adaptation of the forward-modelling code \texttt{viper} \citep{Zechmeister2021,Kohler2025}, fitting all segments jointly against a flat stellar spectrum, and divided the intensity by the fitted transmission (Fig.~\ref{fig:telluric}). Pixels where the transmission falls below 0.5 were masked. We checked each fit against the SkyCalc transmission \citep{Noll2012,Jones2013} for the highest airmass and water vapour of each nodding cycle; in the 73 of the 500 segments of the 20 polarimetric sequences where the fit failed, mostly the 1.12\,$\mu$m water band, the 1.27\,$\mu$m O$_2$ band and the cores of the K\,{\sc i} 1.177\,$\mu$m lines, we instead masked the telluric lines deeper than 5\% in the SkyCalc model.
+We modelled the telluric absorption in the intensity spectra with \texttt{vipere}\footnote{\url{https://git.astro.lavail.net/alexis/vipere}}, an adaptation of the forward-modelling code \texttt{viper} \citep{Zechmeister2021,Kohler2025}, fitting all segments jointly against a flat stellar spectrum, and divided the intensity by the fitted transmission (Fig.~\ref{fig:telluric}). Pixels where the transmission falls below 0.5 were masked.
 
 
 
 \section{Least-squares deconvolution}
 \label{sect:lsd}
 
-We built the line mask from a VALD3 \citep{Ryabchikova2015} {\tt Extract Stellar} request with a MARCS model atmosphere \citep{Gustafsson2008} of $T_{\rm eff} = 2500$\,K, $\log g = 4.5$ and solar metallicity. We kept atomic lines deeper than 2\% of the continuum with a known effective Land\'e factor. We excluded the lines of H, He, Na, K and Ca. The  resulting line mask has 105 lines with a mean wavelength $\lambda = 1246$\,nm and mean effective Land\'e factor $g_{\textrm{eff}} = 1.315$. Spectral lines in the mask are weighted by their depth $d$ for Stokes~$I$, and by $d \lambda g_{\textrm{eff}}$ for Stokes~$V$ and $N$.
+We built the line mask from a VALD3 \citep{Ryabchikova2015} {\tt Extract Stellar} request with a MARCS model atmosphere \citep{Gustafsson2008} of $T_{\rm eff} = 2500$\,K, $\log g = 4.5$ and solar metallicity. We kept atomic lines deeper than 2\% of the continuum with a known effective Land\'e factor. We excluded the lines of H, He, Na, K and Ca. The  resulting line mask has 105 lines with a mean wavelength $\lambda_0 = 1246$\,nm and mean effective Land\'e factor $g_{\textrm{eff}} = 1.315$. Spectral lines in the mask are weighted by their depth $d$ for Stokes~$I$, and by $d \lambda g_{\textrm{eff}}$ for Stokes~$V$ and $N$.
 
 We computed the least-squares deconvolution \citep[LSD;][]{Donati1997} profiles following \citet{Kochukhov2010}, on a velocity grid of 3\,km\,s$^{-1}$. We computed the longitudinal field from the first moment of $V$ \citep{Donati1997},
 \begin{equation}
-B_\ell = -2.14 \times 10^{11}\, \frac{\int (v - v_c)\, V(v)\, {\rm d}v}{\lambda_0\, g_0\, c \int [I_c - I(v)]\, {\rm d}v},
+B_\ell = -2.14 \times 10^{11}\, \frac{\int (v - v_c)\, V(v)\, {\rm d}v}{\lambda_0\, g_{\textrm{eff}}\, c \int [I_c - I(v)]\, {\rm d}v},
 \end{equation}
 with $\lambda_0$ in nm, $v$ and $c$ in km\,s$^{-1}$ and $B_\ell$ in G, over $\pm 80$\,km\,s$^{-1}$ around the line centre $v_c$ of $I_c - I$. We assessed the detection of a signal with the false-alarm probability (FAP) of $V$ within the same window, classifying it as definite (DD) below $10^{-5}$, marginal (MD) between $10^{-5}$ and $10^{-3}$, and as a non-detection (ND) otherwise \citep{Donati1997}.
 
