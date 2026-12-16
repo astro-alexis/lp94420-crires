@@ -1,0 +1,118 @@
+WARNING: VerifyWarning: Keyword name 'MJD_MEAN_A' is greater than 8 characters or contains characters not allowed by the FITS standard; a HIERARCH card will be created. [astropy.io.fits.card]
+WARNING: VerifyWarning: Keyword name 'MJD_MEAN_B' is greater than 8 characters or contains characters not allowed by the FITS standard; a HIERARCH card will be created. [astropy.io.fits.card]
+WARNING: VerifyWarning: Keyword name 'DEMOD_VERS_ID' is greater than 8 characters or contains characters not allowed by the FITS standard; a HIERARCH card will be created. [astropy.io.fits.card]
+Blaze file: ../../../calib/J1228_2025-11-22/05_cr2res_util_extract_out/cr2res_util_calib_calibrated_collapsed_extr1D.fits
+
+------
+Demodulation of extracted polarimetric sub-exposures
+Target: 		LP 944-20
+Date of 1st subexp: 	2025-11-23T01:26:17.7323
+Wavelength setting: 	J1228
+Stokes parameter: 	V
+NDIT x DIT: 		1 x 300.0 s
+
+List of raw files
+CRIRE.2025-11-23T01:26:17.733.fits	A
+CRIRE.2025-11-23T01:31:31.501.fits	A
+CRIRE.2025-11-23T01:36:34.156.fits	A
+CRIRE.2025-11-23T01:41:47.913.fits	A
+CRIRE.2025-11-23T01:47:15.056.fits	B
+CRIRE.2025-11-23T01:52:28.797.fits	B
+CRIRE.2025-11-23T01:57:31.430.fits	B
+CRIRE.2025-11-23T02:02:45.254.fits	B
+
+------
+Computing mean MJDs for A and B nodding positions
+			MJD_A 		 MJD_B
+			61002.06704656 	 61002.08159902
+
+Sanity check
+MJD_A2 - MJD_A1: 	313.77 s
+subexposure exptime: 	300.00 s
+MJD_B1 - MJD_A1: 	1257.32 s
+MJD_B  - MJD_A:  	1257.33 s
+------
+Starting demodulation
+Detector CHIP1.INT1
+Order: 01
+  Flagged 302 bad-pixel samples across 16 beams
+SNRA,SNRB = 33.9,68.1
+Order: 02
+  Flagged 308 bad-pixel samples across 16 beams
+SNRA,SNRB = 67.4,69.1
+Order: 03
+  Flagged 275 bad-pixel samples across 16 beams
+SNRA,SNRB = 76.1,74.4
+Order: 04
+  Flagged 241 bad-pixel samples across 16 beams
+SNRA,SNRB = 61.8,64.8
+Order: 05
+  Flagged 210 bad-pixel samples across 16 beams
+SNRA,SNRB = 67.0,71.1
+Order: 06
+  Flagged 167 bad-pixel samples across 16 beams
+SNRA,SNRB = 56.0,59.9
+Order: 07
+  Flagged 136 bad-pixel samples across 16 beams
+SNRA,SNRB = 59.2,63.6
+Order: 08
+  Flagged 136 bad-pixel samples across 16 beams
+SNRA,SNRB = 56.5,60.6
+Order: 09
+  Flagged 134 bad-pixel samples across 16 beams
+SNRA,SNRB = 43.4,47.2
+Detector CHIP2.INT1
+Order: 02
+  Flagged 338 bad-pixel samples across 16 beams
+SNRA,SNRB = 71.2,75.4
+Order: 03
+  Flagged 327 bad-pixel samples across 16 beams
+SNRA,SNRB = 78.1,79.6
+Order: 04
+  Flagged 295 bad-pixel samples across 16 beams
+SNRA,SNRB = 69.5,74.0
+Order: 05
+  Flagged 267 bad-pixel samples across 16 beams
+SNRA,SNRB = 70.2,75.3
+Order: 06
+  Flagged 218 bad-pixel samples across 16 beams
+SNRA,SNRB = 71.4,70.5
+Order: 07
+  Flagged 168 bad-pixel samples across 16 beams
+SNRA,SNRB = 63.1,66.6
+Order: 08
+  Flagged 135 bad-pixel samples across 16 beams
+SNRA,SNRB = 64.0,66.3
+Order: 09
+  Flagged 135 bad-pixel samples across 16 beams
+SNRA,SNRB = 59.4,61.3
+Detector CHIP3.INT1
+Order: 02
+  Flagged 371 bad-pixel samples across 16 beams
+SNRA,SNRB = 70.0,71.7
+Order: 03
+  Flagged 348 bad-pixel samples across 16 beams
+SNRA,SNRB = 67.9,70.9
+Order: 04
+  Flagged 272 bad-pixel samples across 16 beams
+SNRA,SNRB = 64.9,68.9
+Order: 05
+  Flagged 246 bad-pixel samples across 16 beams
+SNRA,SNRB = 63.5,68.2
+Order: 06
+  Flagged 218 bad-pixel samples across 16 beams
+SNRA,SNRB = 62.6,68.3
+Order: 07
+  Flagged 171 bad-pixel samples across 16 beams
+SNRA,SNRB = 59.2,66.0
+Order: 08
+  Flagged 140 bad-pixel samples across 16 beams
+SNRA,SNRB = 62.9,69.6
+Order: 09
+  Flagged 137 bad-pixel samples across 16 beams
+SNRA,SNRB = 50.5,55.5
+SNR A
+63.491282082428214
+SNR B
+68.32988877642049
+Written cr2res_obs_pol_demodulated.fits

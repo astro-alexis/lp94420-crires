@@ -1,0 +1,11 @@
+../../../raw/CRIRE.2025-11-30T02:27:29.137.fits OBS_POLARIMETRY_OTHER
+../../../raw/CRIRE.2025-11-30T02:32:42.903.fits OBS_POLARIMETRY_OTHER
+../../../raw/CRIRE.2025-11-30T02:37:45.642.fits OBS_POLARIMETRY_OTHER
+../../../raw/CRIRE.2025-11-30T02:42:59.525.fits OBS_POLARIMETRY_OTHER
+../../../raw/CRIRE.2025-11-30T02:48:28.203.fits OBS_POLARIMETRY_OTHER
+../../../raw/CRIRE.2025-11-30T02:53:42.093.fits OBS_POLARIMETRY_OTHER
+../../../raw/CRIRE.2025-11-30T02:58:44.709.fits OBS_POLARIMETRY_OTHER
+../../../raw/CRIRE.2025-11-30T03:03:58.588.fits OBS_POLARIMETRY_OTHER
+../../../calib/J1228_2025-11-29/06_cr2res_util_normflat_out/master_flat.fits CAL_FLAT_MASTER
+../../../calib/J1228_2025-11-29/15_cr2res_util_wave_out/cr2res_util_calib_calibrated_collapsed_extr1D_tw.fits UTIL_WAVE_TW
+../../../calib/J1228_2025-11-29/01_cr2res_cal_dark_300s_out/dark_bpm.fits CAL_DARK_BPM
