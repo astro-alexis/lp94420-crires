@@ -1,0 +1,12 @@
+WARNING: VerifyWarning: Card is too long, comment will be truncated. [astropy.io.fits.card]
+WARNING: VerifyWarning: Card is too long, comment will be truncated. [astropy.io.fits.card]
+LP_944-20_J1228_20251126T055954_s0 A: exported /home/alavail/playzone/bd/vipere/LP_944-20_J1228_20251126T055954_s0/A.fits
+LP_944-20_J1228_20251126T055954_s0 A: vipere -oset 1:09,2:09,3:09,1:08,2:08,3:08,... exit 0 (208 s)
+LP_944-20_J1228_20251126T055954_s0 A: vipere -oset 1:01... exit 0 (5 s)
+LP_944-20_J1228_20251126T055954_s0 A: telluric model on 50200/50200 pixels -> /home/alavail/playzone/bd/vipere/LP_944-20_J1228_20251126T055954_s0/tell_A.fits
+LP_944-20_J1228_20251126T055954_s0 A: /home/alavail/playzone/bd/vipere/LP_944-20_J1228_20251126T055954_s0/tell_A.png
+LP_944-20_J1228_20251126T055954_s0 B: exported /home/alavail/playzone/bd/vipere/LP_944-20_J1228_20251126T055954_s0/B.fits
+LP_944-20_J1228_20251126T055954_s0 B: vipere -oset 1:09,2:09,3:09,1:08,2:08,3:08,... exit 0 (210 s)
+LP_944-20_J1228_20251126T055954_s0 B: vipere -oset 1:01... exit 0 (7 s)
+LP_944-20_J1228_20251126T055954_s0 B: telluric model on 50200/50200 pixels -> /home/alavail/playzone/bd/vipere/LP_944-20_J1228_20251126T055954_s0/tell_B.fits
+LP_944-20_J1228_20251126T055954_s0 B: /home/alavail/playzone/bd/vipere/LP_944-20_J1228_20251126T055954_s0/tell_B.png
