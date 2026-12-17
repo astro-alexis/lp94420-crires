@@ -151,7 +151,9 @@ def import_tell(setname, nod):
             for o in sorted(set(order[det == d])):
                 m = (det == d) & (order == o)
                 if f'{o:02d}_01_TELL' in names:
-                    tell[m] = h[d].data[f'{o:02d}_01_TELL']
+                    tv = np.asarray(h[d].data[f'{o:02d}_01_TELL'], float)
+                    # vipere's uppsala branch (b2b7526) stores the model as one vector in the first row
+                    tell[m] = tv[0] if tv.ndim == 2 else tv
                 spec[m] = h[d].data[f'{o:02d}_01_SPEC']
                 err[m] = h[d].data[f'{o:02d}_01_ERR']
     cols = [fits.Column(name='DET', format='J', array=det), fits.Column(name='ORDER', format='J', array=order),

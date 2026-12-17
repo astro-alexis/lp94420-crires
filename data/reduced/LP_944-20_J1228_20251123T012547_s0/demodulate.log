@@ -1,7 +1,7 @@
 WARNING: VerifyWarning: Keyword name 'MJD_MEAN_A' is greater than 8 characters or contains characters not allowed by the FITS standard; a HIERARCH card will be created. [astropy.io.fits.card]
 WARNING: VerifyWarning: Keyword name 'MJD_MEAN_B' is greater than 8 characters or contains characters not allowed by the FITS standard; a HIERARCH card will be created. [astropy.io.fits.card]
 WARNING: VerifyWarning: Keyword name 'DEMOD_VERS_ID' is greater than 8 characters or contains characters not allowed by the FITS standard; a HIERARCH card will be created. [astropy.io.fits.card]
-Blaze file: ../../../calib/J1228_2025-11-22/05_cr2res_util_extract_out/cr2res_util_calib_calibrated_collapsed_extr1D.fits
+Blaze file: /Users/tom/lp94420-crires/data/LP944_edps/run2/jobs/CRIRES/flat/af69c8f2-fc3d-4166-be42-e971dca5ef32/cr2res_cal_flat_Open_blaze.fits
 
 ------
 Demodulation of extracted polarimetric sub-exposures
@@ -35,84 +35,87 @@ MJD_B  - MJD_A:  	1257.33 s
 Starting demodulation
 Detector CHIP1.INT1
 Order: 01
-  Flagged 302 bad-pixel samples across 16 beams
-SNRA,SNRB = 33.9,68.1
+  Flagged 365 bad-pixel samples across 16 beams
+SNRA,SNRB = 30.3,66.3
 Order: 02
-  Flagged 308 bad-pixel samples across 16 beams
-SNRA,SNRB = 67.4,69.1
+  Flagged 297 bad-pixel samples across 16 beams
+SNRA,SNRB = 72.4,76.9
 Order: 03
-  Flagged 275 bad-pixel samples across 16 beams
-SNRA,SNRB = 76.1,74.4
+  Flagged 261 bad-pixel samples across 16 beams
+SNRA,SNRB = 82.4,82.6
 Order: 04
-  Flagged 241 bad-pixel samples across 16 beams
-SNRA,SNRB = 61.8,64.8
+  Flagged 233 bad-pixel samples across 16 beams
+SNRA,SNRB = 66.0,70.4
 Order: 05
-  Flagged 210 bad-pixel samples across 16 beams
-SNRA,SNRB = 67.0,71.1
+  Flagged 212 bad-pixel samples across 16 beams
+SNRA,SNRB = 70.4,75.6
 Order: 06
-  Flagged 167 bad-pixel samples across 16 beams
-SNRA,SNRB = 56.0,59.9
+  Flagged 177 bad-pixel samples across 16 beams
+SNRA,SNRB = 58.4,63.0
 Order: 07
-  Flagged 136 bad-pixel samples across 16 beams
-SNRA,SNRB = 59.2,63.6
+  Flagged 152 bad-pixel samples across 16 beams
+SNRA,SNRB = 60.8,65.9
 Order: 08
-  Flagged 136 bad-pixel samples across 16 beams
-SNRA,SNRB = 56.5,60.6
+  Flagged 141 bad-pixel samples across 16 beams
+SNRA,SNRB = 57.4,62.4
 Order: 09
-  Flagged 134 bad-pixel samples across 16 beams
-SNRA,SNRB = 43.4,47.2
+  Flagged 142 bad-pixel samples across 16 beams
+SNRA,SNRB = 44.3,48.8
 Detector CHIP2.INT1
+Order: 01
+  Flagged 803 bad-pixel samples across 16 beams
+SNRA,SNRB = 49.0,65.9
 Order: 02
-  Flagged 338 bad-pixel samples across 16 beams
-SNRA,SNRB = 71.2,75.4
+  Flagged 322 bad-pixel samples across 16 beams
+SNRA,SNRB = 76.8,85.1
 Order: 03
-  Flagged 327 bad-pixel samples across 16 beams
-SNRA,SNRB = 78.1,79.6
+  Flagged 289 bad-pixel samples across 16 beams
+SNRA,SNRB = 84.6,87.6
 Order: 04
-  Flagged 295 bad-pixel samples across 16 beams
-SNRA,SNRB = 69.5,74.0
+  Flagged 261 bad-pixel samples across 16 beams
+SNRA,SNRB = 75.0,81.5
 Order: 05
-  Flagged 267 bad-pixel samples across 16 beams
-SNRA,SNRB = 70.2,75.3
+  Flagged 230 bad-pixel samples across 16 beams
+SNRA,SNRB = 73.8,81.2
 Order: 06
-  Flagged 218 bad-pixel samples across 16 beams
-SNRA,SNRB = 71.4,70.5
+  Flagged 199 bad-pixel samples across 16 beams
+SNRA,SNRB = 75.5,75.7
 Order: 07
-  Flagged 168 bad-pixel samples across 16 beams
-SNRA,SNRB = 63.1,66.6
-Order: 08
-  Flagged 135 bad-pixel samples across 16 beams
-SNRA,SNRB = 64.0,66.3
-Order: 09
-  Flagged 135 bad-pixel samples across 16 beams
-SNRA,SNRB = 59.4,61.3
-Detector CHIP3.INT1
-Order: 02
-  Flagged 371 bad-pixel samples across 16 beams
-SNRA,SNRB = 70.0,71.7
-Order: 03
-  Flagged 348 bad-pixel samples across 16 beams
-SNRA,SNRB = 67.9,70.9
-Order: 04
-  Flagged 272 bad-pixel samples across 16 beams
-SNRA,SNRB = 64.9,68.9
-Order: 05
-  Flagged 246 bad-pixel samples across 16 beams
-SNRA,SNRB = 63.5,68.2
-Order: 06
-  Flagged 218 bad-pixel samples across 16 beams
-SNRA,SNRB = 62.6,68.3
-Order: 07
-  Flagged 171 bad-pixel samples across 16 beams
-SNRA,SNRB = 59.2,66.0
+  Flagged 169 bad-pixel samples across 16 beams
+SNRA,SNRB = 65.0,70.3
 Order: 08
   Flagged 140 bad-pixel samples across 16 beams
-SNRA,SNRB = 62.9,69.6
+SNRA,SNRB = 65.1,69.1
 Order: 09
-  Flagged 137 bad-pixel samples across 16 beams
-SNRA,SNRB = 50.5,55.5
+  Flagged 153 bad-pixel samples across 16 beams
+SNRA,SNRB = 59.8,63.3
+Detector CHIP3.INT1
+Order: 02
+  Flagged 370 bad-pixel samples across 16 beams
+SNRA,SNRB = 76.1,81.3
+Order: 03
+  Flagged 385 bad-pixel samples across 16 beams
+SNRA,SNRB = 73.7,79.3
+Order: 04
+  Flagged 301 bad-pixel samples across 16 beams
+SNRA,SNRB = 69.8,76.0
+Order: 05
+  Flagged 268 bad-pixel samples across 16 beams
+SNRA,SNRB = 67.9,73.9
+Order: 06
+  Flagged 256 bad-pixel samples across 16 beams
+SNRA,SNRB = 66.1,72.7
+Order: 07
+  Flagged 238 bad-pixel samples across 16 beams
+SNRA,SNRB = 61.6,69.4
+Order: 08
+  Flagged 206 bad-pixel samples across 16 beams
+SNRA,SNRB = 64.5,72.1
+Order: 09
+  Flagged 281 bad-pixel samples across 16 beams
+SNRA,SNRB = 51.4,57.0
 SNR A
-63.491282082428214
+66.03834987850188
 SNR B
-68.32988877642049
+72.37088927108906
 Written cr2res_obs_pol_demodulated.fits

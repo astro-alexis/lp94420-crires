@@ -1,9 +1,9 @@
 $ vipere A.fits -oset 1:09,2:09,3:09,1:08,2:08,3:08,1:07,2:07,3:07,1:06,2:06,3:06,1:05,2:05,3:05,1:04,2:04,3:04,1:03,2:03,3:03,1:02,2:02,3:02 -tellfit yes -deg_norm 1 -tellcut 0.10 -vcut 10 -keep_norm -plot 2 -global_atm -o A
-/home/alavail/research/vipere/vipere/__init__.py:363: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+/Users/tom/vipere-uppsala/vipere/__init__.py:363: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.pause(0.01)
-/home/alavail/research/vipere/vipere/__init__.py:1472: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+/Users/tom/vipere-uppsala/vipere/__init__.py:1473: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.pause(0.01)
-/home/alavail/research/vipere/vipere/__init__.py:1612: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+/Users/tom/vipere-uppsala/vipere/__init__.py:1613: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.pause(0.01)
   order  1 = CHIP1:09
   order  2 = CHIP2:09
@@ -55,24 +55,24 @@ $ vipere A.fits -oset 1:09,2:09,3:09,1:08,2:08,3:08,1:07,2:07,3:07,1:06,2:06,3:0
 1 23 0 0.0 0.0
 1 24 0 0.0 0.0
 RV: 0.0 nan 2025-11-23T00:55:31.389 -6.594728051479341
-processing time total:        00h02m12s
-processing time per spectrum: 00h02m12s
-processing time per chunk:    00h00m05s
+processing time total:        00h00m28s
+processing time per spectrum: 00h00m28s
+processing time per chunk:    00h00m01s
 A.rvo.dat done.
-# exit 0 after 135 s
+# exit 0 after 30 s
 $ vipere A_tpl.fits -oset 1:01 -tellfit yes -deg_norm 1 -tellcut 0.10 -vcut 10 -keep_norm -plot 2 -o A
-/home/alavail/research/vipere/vipere/__init__.py:363: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+/Users/tom/vipere-uppsala/vipere/__init__.py:363: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.pause(0.01)
-/home/alavail/research/vipere/vipere/__init__.py:981: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+/Users/tom/vipere-uppsala/vipere/__init__.py:982: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.pause(0.01)
-/home/alavail/research/vipere/vipere/__init__.py:1612: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+/Users/tom/vipere-uppsala/vipere/__init__.py:1613: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.pause(0.01)
   order 25 = CHIP1:01
   1/1 A_tpl.fits
 1 25 0 0.0 0.0
 RV: 0.0 nan 2461002.538557742 -6.594728051479341
-processing time total:        00h00m02s
-processing time per spectrum: 00h00m02s
-processing time per chunk:    00h00m02s
+processing time total:        00h00m01s
+processing time per spectrum: 00h00m01s
+processing time per chunk:    00h00m01s
 A.rvo.dat done.
-# exit 0 after 5 s
+# exit 0 after 3 s
