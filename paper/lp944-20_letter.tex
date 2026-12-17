@@ -11,6 +11,7 @@
    linkcolor=blue,
    urlcolor=blue
 ]{hyperref}
+\let\linenumbers\nolinenumbers   % no line numbers: aa.cls turns them on at \maketitle and in the appendix
 
 
 \begin{document}
@@ -54,23 +55,22 @@
 
 \section{Introduction}
 
+General paragraph about ultra-cool dwarfs, their internal structures and magnetic fields. Radio bursts, auroras etc ..
+
+Switch to optical/near-IR observations of ultra-cool dwarfs:
+
+Zeeman broadening gives average surface fields of up to 4~kG in M7--M9.5 dwarfs \citep{Reiners2010}, and Zeeman-Doppler imaging (ZDI) of late-M dwarfs revealed both strong dipolar and weak multipolar large-scale fields \citep{Morin2010,Kochukhov2021}. No brown dwarf has yet had its large-scale magnetic field mapped with Zeeman Doppler Imaging. So far, polarised Zeeman signatures have only been reported for only one brown dwarf, the M8.5 dwarf LSR~J1835+3259 \citep{Berdyugina2017,Kuzmychov2017}.
+
+LP~944-20 is an M9 brown dwarf at 6.43\,pc \citep{GaiaCollaboration2026}. TODO: Age and mass?. It rotates in 3.84~h \citep{Miles-Paez2023,Lambier2025,Jano-Munoz2026} with $v \sin i \approx 31$\,km\,s$^{-1}$, and spots at the surface have been mapped by Doppler imaging \citep{Barnes2015}. It was the first brown dwarf detected at radio wavelengths \citep{Berger2001}. In this Letter, we present the detection of circularly polarized Zeeman signatures with the spectropolarimetric mode of CRIRES$^+$ \citep{Dorn2023} and the reconstruction of its large-scale surface magnetic field with ZDI.
+
 \section{Observations and data reduction}
 \label{sect:obs}
 
 LP~944-20 was observed with the CRIRES$^+$ near-infrared spectropolarimeter at the Unit Telescope 3 (UT3) of the Very Large Telescope \citep{Dorn2023} as part of ESO programme 116.2918 (PI: P.~Miles-P\'aez). Twenty circular polarization (Stokes~$V$) sequences were acquired in ten nodding cycles between 23 November and 3 December 2025 (Table~\ref{tab:sets}). Observations were taken in the J1228 wavelength setting, which covers 1.12--1.34\,$\mu$m in 25 wavelength segments. We used the 0.4\arcsec-wide slit yielding a spectral resolution of $R \approx 50\,000$, without adaptive optics. Each polarimetric sequence consists of four exposures in between which the angle of the polarimeter is swapped. We also used nodding: polarimetric sequences were alternated between two nodding positions on the slit (A and B) to facilitate data reduction and sky removal, each nodding cycle consisting of a sequence at A followed by one at B.
 
-\begin{figure}
-   \centering
-   \includegraphics[width=\linewidth]{figures/lp944_telluric.pdf}
-   \caption{Example of telluric correction with \texttt{vipere} in part of one spectrum of LP~944-20: Stokes~$I$ before (dashed orange) and after (solid blue) the telluric correction.}
-   \label{fig:telluric}
-\end{figure}
-
 We extracted the spectra with the ESO \texttt{cr2res} pipeline (v2.0.0) and derived the intensity (Stokes $I$), circularly polarized (Stokes $V$) and the null ($N$) spectrum for each polarimetric sequence using the ratio method. The median signal-to-noise ratio of the intensity is 32--75 per pixel. Spectra were shifted to the rest frame of LP~944-20 with the barycentric correction of each polarimetric sequence and a radial velocity of $7.43 \pm 0.72$\,km\,s$^{-1}$ \citep{Faherty2016}.
 
 We modelled the telluric absorption in the intensity spectra with \texttt{vipere}\footnote{\url{https://git.astro.lavail.net/alexis/vipere}}, an adaptation of the forward-modelling code \texttt{viper} \citep{Zechmeister2021,Kohler2025}, fitting all segments jointly against a flat stellar spectrum, and divided the intensity by the fitted transmission (Fig.~\ref{fig:telluric}). Pixels where the transmission falls below 0.5 were masked.
-
-
 
 \section{Least-squares deconvolution}
 \label{sect:lsd}
@@ -131,6 +131,12 @@ Parameter & Value \\
 \section{Discussion and conclusions}
 \label{sect:disc}
 
+Stokes~$V$ traces the line-of-sight component of the magnetic field with its sign, so that fields of opposite polarities cancel out: it sees only the large-scale field, whereas the total field also broadens the lines in Stokes~$I$. The positive $B_\ell$ of all 20 sequences thus indicates that a field directed outwards dominates the visible hemisphere of LP~944-20 throughout the observed phases, and ZDI reconstructs it as a strong, axisymmetric dipole, as found in some late-M dwarfs \citep{Morin2010}. As Stokes~$V$ recovers only about 14\% of the magnetic flux of fully convective M dwarfs \citep{ReinersBasri2009}, the mean large-scale field of 0.68\,kG is a lower limit to the total field. It is already comparable to the average fields of 1--3\,kG that the energy-flux scaling of \citet{Christensen2009} predicts for rapidly rotating brown dwarfs of 25--70\,$M_{\rm Jup}$ at a few hundred Myr, and which weaken as brown dwarfs cool \citep{ReinersChristensen2010}.
+
+Our map contradicts the unusually weak field, about 5\,G, that \citet{Berger2001} derived from the radio flares of LP~944-20 assuming synchrotron emission, and invoked to explain its faint H$\alpha$ and X-ray emission. In our dipole, the field only falls to 5\,G at 4.5--5.7 stellar radii from the centre. The faint quiescent activity of LP~944-20 is therefore more likely due to the inefficient release of magnetic energy in its cool, mostly neutral atmosphere \citep{Mohanty2002} than to a weak field. Auroral emission at 8.5\,GHz by the electron cyclotron maser instability would require at least 3\,kG at the source \citep{Hallinan2008}, nearly three times the maximum strength of the large-scale field (Table~\ref{tab:zdi}). Together with the absence of periodic radio pulses \citep{Pineda2017}, this suggests that the radio flares of LP~944-20 are not auroral, or arise in small-scale fields.
+
+Spectropolarimetry of LSR~J1835+3259 relied on the \ion{Na}{i} doublet at 819\,nm and on CrH, FeH and TiO bands in the optical, observed at a few rotational phases, and revealed local fields of about 5\,kG \citep{Berdyugina2017,Kuzmychov2017}. In the near-infrared, where ultracool dwarfs are much brighter, CRIRES$^+$ provides about a hundred atomic lines in a single setting, enough to detect the Zeeman signatures of a brown dwarf with LSD and, for the first time, to map its large-scale field with ZDI. Observations in the $H$ and $K$ bands, where Zeeman broadening is larger relative to the line width and FeH lines are available, would constrain both the large-scale and the total field.
+
 \section*{Data availability}
 The CRIRES$^+$ data are available from the ESO archive (programme 116.2918). 
 
@@ -163,6 +169,16 @@ All sequences & & & & & & $+268\pm24$ & $5.3\times10^{-75}$ & DD \\
 \end{tabular}
 \tablefoot{Each polarimetric sequence is one nod position (A or B) of a nodding cycle. The MJD is the middle of its four exposures and the rotational phase their span, for $P = 3.8411$\,h \citep{Jano-Munoz2026} and phase 0 at the middle of the first nodding cycle (BJD$_{\rm TDB}$ 2461002.5490). $B_\ell$ and the FAP are computed over $\pm 80$\,km\,s$^{-1}$ around the Stokes~$I$ centroid.}
 \end{table}
+
+\section{Telluric correction}
+\label{app:telluric}
+
+\begin{figure}[!h]
+   \sidecaption
+   \includegraphics{figures/lp944_telluric.pdf}
+   \caption{Example of telluric correction with \texttt{vipere} in part of one spectrum of LP~944-20: Stokes~$I$ before (dashed orange) and after (solid blue) the telluric correction.}
+   \label{fig:telluric}
+\end{figure}
 \end{appendix}
 
 \end{document}
