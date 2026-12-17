@@ -9,22 +9,22 @@ in 323ca0e). Restored unchanged into this folder (zdipy.py, core/, utils/, plot*
 Data (lsd_profiles.py):
 - profiles: the 20 per-nod LSD profiles of the letter (vipere run, 3 km/s steps, no regularisation), I, V and N
   divided by Ic_LSD of each profile;
-- rest frame: v - VC, the centroid of the combined I (+4.7 km/s); ZDIpy keeps |v| <= 60 km/s (velocity_start/end),
+- rest frame: v - VC, the centroid of the combined I (+7.1 km/s); ZDIpy keeps |v| <= 60 km/s (velocity_start/end),
   40 bins per profile;
-- errors: one value per profile, the median error within +-60 km/s, divided by the S/N factor (default 1.0: the
-  unregularised null profiles have chi2_r = 1.00 with these errors; the regularised 1.8 km/s profiles of the first
-  version needed 1.26);
+- errors: one value per profile, the median error within +-60 km/s, divided by the S/N factor (default 0.935: the
+  null profiles of the EDPS reduction have chi2_r = 1.144 with the formal errors, 1.000 with them x 1.07; those of
+  the earlier cr2res v2.0.0 reduction needed 1.0, and its regularised 1.8 km/s profiles 1.26);
 - phases: ZDIpy has no exposure smearing, so each nod is placed at the middle of its exposures (BJD_TDB), with the
   letter ephemeris (P = 3.8411 h, T0 = BJD 2461002.5490); the exposures of a nod span 0.09-0.13 cycle.
 Line model: gauss_width = Doppler width 4.5 km/s and lorentz_width = damping 3.0 x 4.5 = 13.5 km/s (the widths of
 the earlier zdipot map, see README.md), limb darkening 0.4, g 1.315, lambda0 1246.024 nm, R 47 000, and the line strength
-kL = 15.755 fitted to the core of the mean I by calibrate_zdipy.py (chi2_r 2.5 over |v| <= 30 km/s). ZDIpy-UR has no
+kL = 17.268 fitted to the core of the mean I by calibrate_zdipy.py (chi2_r 3.4 over |v| <= 30 km/s). ZDIpy-UR has no
 f_I (Stokes I always sees the full field; only V is fitted here) and f_V = 1.
 
 Writes data/<set>_<nod>.lsd, data/mean.lsd, config_lp944.yaml (20 nods) and config_mean.yaml (the mean profile, no
 fit: line-model check).
 
-    python3 setup_lp944.py [--incl 55] [--lmax 5] [--rings 52] [--sn-scale 1.0] [--chi2 1.05]
+    python3 setup_lp944.py [--incl 55] [--lmax 5] [--rings 52] [--sn-scale 0.935] [--chi2 1.00]
 """
 import argparse
 import glob
@@ -74,7 +74,7 @@ def write_lsd(path, prof, header, sn_I, sn_V):
 
 
 def config(profiles, incl, lmax, rings, iters, fit=True, gauss=4.5, damping=3.0, strength=None, geometry='PotTor',
-           chi2=1.05):
+           chi2=1.00):
     return {
         'stellar': {'inclination': incl, 'vsini': 30.8, 'period': float(S.P_DAYS), 'dOmega': 0.0, 'mass': 0.0,
                     'radius': 0.0},
@@ -104,14 +104,15 @@ def main():
     ap.add_argument('--lmax', type=int, default=5)
     ap.add_argument('--rings', type=int, default=52, help='colatitude rings (52: ~3000 cells)')
     ap.add_argument('--iters', type=int, default=40)
-    ap.add_argument('--chi2', type=float, default=1.05,
-                    help='target reduced chi2 (1.05: below it the entropy cost of each 0.01 doubles and the field '
-                         'grows by fitting noise; 1.00 does not converge; 800 points: chi2_r = 1.00 +- 0.05)')
-    ap.add_argument('--sn-scale', type=float, default=1.0, help='S/N factor of V and N (1.0: null profiles at chi2_r = 1)')
+    ap.add_argument('--chi2', type=float, default=1.00,
+                    help='target reduced chi2 (1.00: the null profiles, with the S/N factor; 1.05 is that plus 1 sigma '
+                         'for 800 points; README.md has the scan of targets)')
+    ap.add_argument('--sn-scale', type=float, default=0.935,
+                    help='S/N factor of V and N (0.935: null profiles at chi2_r = 1.00, from 1.144 with the formal errors)')
     ap.add_argument('--exclude', nargs='*', default=(), help='sequences to leave out (substring of the set name)')
     ap.add_argument('--gauss', type=float, default=4.5, help='Doppler width, km/s')
     ap.add_argument('--damping', type=float, default=3.0, help='lorentz_width / gauss_width')
-    ap.add_argument('--strength', type=float, default=15.755,
+    ap.add_argument('--strength', type=float, default=17.268,
                     help='line strength kL fitted to the core of the mean I (calibrate_zdipy.py); 0: ZDIpy\'s '
                          'auto_estimate_strength (equivalent width over the whole synthesis range)')
     ap.add_argument('--geometry', default='PotTor', choices=('PotTor', 'Full', 'Poloidal', 'Potential'),

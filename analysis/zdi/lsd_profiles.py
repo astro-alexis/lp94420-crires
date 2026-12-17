@@ -5,7 +5,7 @@ From the vipere-mode LSD run of the letter (../lsd/LP944-20_vipere/{set}/{A,B}/s
 3 km/s steps, no regularisation):
 - normalisation: profiles are divided by Ic_LSD, the continuum of each profile's own LSD Stokes I
   (lsd_bd.lsd_continuum, as for B_l);
-- rest frame: velocities minus VC, the centroid of the combined Stokes I (summary.txt, 'all' row: +4.7 km/s);
+- rest frame: velocities minus VC, the centroid of the combined Stokes I (summary.txt, 'all' row: +7.1 km/s);
 - window: |v - VC| <= VWIN;
 - rotation cycles E = (BJD_TDB - T0)/P with the ephemeris of ../lsd/phase_lp944.py (P = 3.8411 h, phase 0 at the
   middle of the first sequence, BJD 2461002.5490), from the raw headers of each nod's exposures.

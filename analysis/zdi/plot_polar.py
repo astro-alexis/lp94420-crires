@@ -9,8 +9,8 @@ equator, the faint ones latitudes +30 and +60 deg; ticks inside the rim mark rot
 outside it the phases of the observations (runs/<run>/outLineModels.dat).
 
 The field is evaluated on a regular grid from the spherical-harmonic coefficients (runs/<run>/outMagCoeff.dat) with
-ZDIpy's core/magneticGeom.py, as utils/plotMagHammer.py does (which checks against comp-ana.py: mean |B| 679.9 G,
-max |B| 1073.4 G for runs/quick). Phase = 1 - longitude / 360 deg (ZDIpy's convention), so that in the polar axes
+ZDIpy's core/magneticGeom.py, as utils/plotMagHammer.py does (which checks against comp-ana.py: mean |B| 544.0 G,
+max |B| 810.5 G for runs/quick). Phase = 1 - longitude / 360 deg (ZDIpy's convention), so that in the polar axes
 (phase 0 at the bottom, increasing clockwise) the angle is the longitude counterclockwise from the bottom.
 
     python3 plot_polar.py [runs ...]     # default: quick quick_full -> figures/polar_<run>.{png,pdf}

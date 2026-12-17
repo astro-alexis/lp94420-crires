@@ -10,7 +10,7 @@ grid:
   num_rings: 52
 fitting:
   target_type: chi2
-  target_value: 1.05
+  target_value: 1.0
   max_iterations: 0
   test_aim: 0.0001
 magnetic:

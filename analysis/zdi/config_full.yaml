@@ -10,7 +10,7 @@ grid:
   num_rings: 52
 fitting:
   target_type: chi2
-  target_value: 1.05
+  target_value: 1.0
   max_iterations: 40
   test_aim: 0.0001
 magnetic:
@@ -36,7 +36,7 @@ line:
   velocity_end: 60.0
   profile:
     wavelength: 1246.024
-    strength: 15.755
+    strength: 17.268
     gauss_width: 4.5
     lorentz_width: 13.5
     lande_g: 1.315
