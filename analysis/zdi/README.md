@@ -83,6 +83,10 @@ when the meridional field is left free and penalised), which a ZDI paper has to 
 | `bl_model_zdipy.py` | B_l of the observed and model V, per nod and combined |
 | `plot_stokesV_zdipy.py` | observed and model I and V -> `figures/stokesIV_<run>.{pdf,png}`; `--letter` -> `../../paper/figures/lp944_zdipy_fits.pdf` (the letter's Fig. 3, in the style of the RU Lup paper) |
 | `plot_hammer.py` | field maps in Hammer projection (ZDIpy's `utils/plotMagHammer.py`) -> `figures/hammer_<run>.{png,pdf}`; `--letter` -> `../../paper/figures/lp944_zdipy_hammer.pdf` |
+| `plot_polar.py` | field maps in flattened polar projection, in the style of the RU Lup paper -> `figures/polar_<run>.{png,pdf}` |
+| `plot_ortho.py` | field maps in orthographic projection, the star at i = 55 deg at phases 0, 0.25, 0.5 and 0.75 -> `figures/ortho_<run>.{png,pdf}`; `--letter` -> `../../paper/figures/lp944_zdipy_ortho.pdf` (the letter's Fig. 4) |
+| `plot_vector.py` | the same views as a vector field, in the style of O. Kochukhov's spherical plots: arrows of length proportional to \|B\| (1 kG = 0.25 R), red outward and blue inward, on a ZDIpy grid of 30 rings -> `figures/vector_<run>.{png,pdf}` (a test, not in the letter) |
+| `zdi_table.py` | properties of the map as in the RU Lup paper (dipole strength, obliquity and phase; B_max, <B>, <B^2>^1/2; energy fractions), from `comp-ana.py` and the l = 1 coefficients -> `../../paper/tab_zdi.tex` (the letter's `tab:zdi`) |
 
 ## History
 
