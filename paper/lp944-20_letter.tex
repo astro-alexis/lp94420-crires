@@ -68,7 +68,7 @@ LP~944-20 is an M9 brown dwarf at 6.43\,pc \citep{GaiaCollaboration2026}. TODO: 
 
 LP~944-20 was observed with the CRIRES$^+$ near-infrared spectropolarimeter at the Unit Telescope 3 (UT3) of the Very Large Telescope \citep{Dorn2023} as part of ESO programme 116.2918 (PI: P.~Miles-P\'aez). Twenty circular polarization (Stokes~$V$) sequences were acquired in ten nodding cycles between 23 November and 3 December 2025 (Table~\ref{tab:sets}). Observations were taken in the J1228 wavelength setting, which covers 1.12--1.34\,$\mu$m in 25 wavelength segments. We used the 0.4\arcsec-wide slit yielding a spectral resolution of $R \approx 50\,000$, without adaptive optics. Each polarimetric sequence consists of four exposures in between which the angle of the polarimeter is swapped. We also used nodding: polarimetric sequences were alternated between two nodding positions on the slit (A and B) to facilitate data reduction and sky removal, each nodding cycle consisting of a sequence at A followed by one at B.
 
-We extracted the spectra with the ESO \texttt{cr2res} pipeline (v2.0.0) and derived the intensity (Stokes $I$), circularly polarized (Stokes $V$) and the null ($N$) spectrum for each polarimetric sequence using the ratio method. The median signal-to-noise ratio of the intensity is 32--75 per pixel. Spectra were shifted to the rest frame of LP~944-20 with the barycentric correction of each polarimetric sequence and a radial velocity of $7.43 \pm 0.72$\,km\,s$^{-1}$ \citep{Faherty2016}.
+We extracted the spectra with the ESO \texttt{cr2res} pipeline (v2.0.0) and derived the intensity (Stokes $I$), circularly polarized (Stokes $V$) and the null ($N$) spectrum for each polarimetric sequence using the ratio method. The median signal-to-noise ratio of the intensity is 34--82 per pixel. Spectra were shifted to the rest frame of LP~944-20 with the barycentric correction of each polarimetric sequence and a radial velocity of $7.43 \pm 0.72$\,km\,s$^{-1}$ \citep{Faherty2016}.
 
 We modelled the telluric absorption in the intensity spectra with \texttt{vipere}\footnote{\url{https://git.astro.lavail.net/alexis/vipere}}, an adaptation of the forward-modelling code \texttt{viper} \citep{Zechmeister2021,Kohler2025}, fitting all segments jointly against a flat stellar spectrum, and divided the intensity by the fitted transmission (Fig.~\ref{fig:telluric}). Pixels where the transmission falls below 0.5 were masked.
 
@@ -93,7 +93,7 @@ with $\lambda_0$ in nm, $v$ and $c$ in km\,s$^{-1}$ and $B_\ell$ in G, over $\pm
 \section{Zeeman Doppler Imaging}
 \label{sect:zdi}
 
-Fig.~\ref{fig:mean} shows the LSD $IVN$ profiles of the 20 polarimetric sequences combined. Stokes~$V$ shows a typical antisymmetric Zeeman signature with an amplitude of about $10^{-3} I_c$. Among the individual polarimetric sequences (Fig.~\ref{fig:zdifits}, Table~\ref{tab:sets}), one is a definite detection, five are marginal and the 14 others are non-detections. The mean longitudinal magnetic field $B_\ell$ is positive in all 20, from $+32 \pm 118$ to $+641 \pm 255$\,G.
+Fig.~\ref{fig:mean} shows the LSD $IVN$ profiles of the 20 polarimetric sequences combined. Stokes~$V$ shows a typical antisymmetric Zeeman signature with an amplitude of about $10^{-3} I_c$. Among the individual polarimetric sequences (Fig.~\ref{fig:zdifits}, Table~\ref{tab:sets}), two are definite detections, four are marginal and the 14 others are non-detections. The mean longitudinal magnetic field $B_\ell$ is positive in all 20, from $+92 \pm 102$ to $+463 \pm 161$\,G.
 
 For a rotation period of $3.8411 \pm 0.0044$\,h \citep{Jano-Munoz2026}, the polarimetric sequences span 63 rotations and their phases are known to within 0.07 (Table~\ref{tab:sets}). Eighteen of them are centred between phases 0.89 and 0.38. 
 
@@ -164,7 +164,7 @@ UT start & Nod & MJD & Phase & Exposures (s) & Airmass & $B_\ell$ (G) & FAP & De
 \hline
 \csname @@input\endcsname tab_sets.tex
 \hline
-All sequences & & & & & & $+268\pm24$ & $5.3\times10^{-75}$ & DD \\
+All sequences & & & & & & $+254\pm21$ & $2.6\times10^{-91}$ & DD \\
 \hline
 \end{tabular}
 \tablefoot{Each polarimetric sequence is one nod position (A or B) of a nodding cycle. The MJD is the middle of its four exposures and the rotational phase their span, for $P = 3.8411$\,h \citep{Jano-Munoz2026} and phase 0 at the middle of the first nodding cycle (BJD$_{\rm TDB}$ 2461002.5490). $B_\ell$ and the FAP are computed over $\pm 80$\,km\,s$^{-1}$ around the Stokes~$I$ centroid.}
