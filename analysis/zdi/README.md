@@ -28,14 +28,14 @@ lmax 5: `runs/quick` takes about 15 s.
   profiles, whose bins were correlated, needed the V and N errors divided by 1.26 to bring the nulls from 0.63 to 1.)
 - Rest frame: the I centroid is 4.1 km/s redward of the zero crossing of the mean V (+3.0 km/s in the LSD frame;
   +3.1 km/s in the v2.0.0 reduction, whose I centroid was +4.7): the blends of the red wing moved the centroid, not
-  the line. The map hardly depends on it: at target 1.05, with the frame shifted by -5 to +1 km/s (`center_velocity`), <|B|> is
-  348-409 G and the dipole 503-574 G; the entropy at the target is highest towards the blue (-293 at -5 km/s,
+  the line. The map hardly depends on it: at target 1.05 and P = 3.8411 h, with the frame shifted by -5 to +1 km/s
+  (`center_velocity`), <|B|> is 348-409 G and the dipole 503-574 G; the entropy at the target is highest towards the blue (-293 at -5 km/s,
   -352 at -4.1, -412 at 0, -435 at +1).
-- Phases: P = 3.8411 h, T0 = BJD_TDB 2461002.5490, the middle of the first sequence
+- Phases: P = 3.8356 h (TESS, Miles-Páez et al. 2023), T0 = BJD_TDB 2461002.5490, the middle of the first sequence
   (`../lsd/LP944-20_vipere/phase/phases.json`). ZDIpy has no phase smearing, so each nod is placed at the middle of
-  its four exposures, which span 0.09 (300 s) or 0.13 (450 s) of a rotation. The nodding cycles cover 80 % of the
-  rotation, but nine of the ten are centred between phases 0.96 and 0.32; only the 2025-11-24 01:51 cycle samples
-  0.45-0.63, and 0.63-0.83 is not observed.
+  its four exposures, which span 0.09 (300 s) or 0.13 (450 s) of a rotation. The nodding cycles cover 75 % of the
+  rotation, but nine of the ten are centred between phases 0.00 and 0.33; only the 2025-11-24 01:51 cycle samples
+  0.46-0.64, and 0.64-0.89 is not observed.
 - Star: i 55 deg (Doppler imaging, Barnes et al. 2015), v sin i 30.8 km/s, solid body, 52 colatitude rings
   (3448 cells), uniform brightness, V only.
 - Field: lmax 5, entropy slope 1000, chi2 target 1.00 (see below), test_aim 1e-4. Geometry **PotTor** (beta = alpha: potential
@@ -47,11 +47,11 @@ lmax 5: `runs/quick` takes about 15 s.
   the (width, damping) pairs form a valley, chi2_r 2.4-2.6 for 3.5/5, 4.5/5, 5.5/3, 6.5/3 and 8/2, and 3.4 for
   4.5/3 (`calib/calibration.txt`; 2.0-2.5 including 4.5/3 with the v2.0.0 reduction, kL 15.755). The widths 4.5 km/s and 3.0 were adopted from the earlier zdipot map (see History).
 - Target chi2_r 1.00, the level of the null profiles with these errors (V gives chi2_r 1.54 without field; 800
-  points of noise alone give 1.00 +- 0.05). PotTor maps for a range of targets: 1.20: entropy -115, <|B|> 206 G;
-  1.15: -173, 255 G; 1.10: -261, 318 G; 1.06: -373, 383 G; 1.05: -412, 403 G (4 iterations; dipole 570 G, model
-  B_l 52 % of the observed); 1.04: -457, 425 G; 1.03: -511, 449 G; 1.02: -576, 477 G; 1.01: -659, 508 G; 1.00:
-  -766, 544 G (5 iterations; dipole 749 G, model B_l 65 % of the observed). The entropy cost of each 0.01 grows
-  smoothly, from 39 (1.06 to 1.05) to 107 (1.01 to 1.00), with no knee, and the maps at 1.05 under-fit B_l, so the
+  points of noise alone give 1.00 +- 0.05). PotTor maps for a range of targets: 1.20: entropy -110, <|B|> 199 G;
+  1.15: -166, 248 G; 1.10: -252, 309 G; 1.06: -363, 374 G; 1.05: -402, 394 G (4 iterations; dipole 557 G, model
+  B_l 52 % of the observed); 1.04: -447, 416 G; 1.03: -501, 441 G; 1.02: -567, 468 G; 1.01: -650, 498 G; 1.00:
+  -757, 533 G (5 iterations; dipole 731 G, model B_l 66 % of the observed). The entropy cost of each 0.01 grows
+  smoothly, from 38 (1.06 to 1.05) to 108 (1.01 to 1.00), with no knee, and the maps at 1.05 under-fit B_l, so the
   target is the noise level of the nulls. With the v2.0.0 profiles the cost doubled below 1.05, which set the
   target at 1.05 until 2026-12-17 (1.15: -326, 366 G; 1.10: -528, 474 G; 1.06: -934, 623 G; 1.05: -1159, 680 G;
   1.04: -1539, 754 G; 1.03: -2322, 862 G; 1.02: -4310, 1034 G; 1.01: -9389, 1344 G; 1.00: no convergence,
@@ -71,24 +71,24 @@ Quirks of ZDIpy-UR found on the way (not changed in the code):
 
 | Run | iterations (time) | dipole B_p | tilt, longitude | <\|B\|> | max \|B\| | poloidal | axisymmetric | dipole share | model / observed B_l |
 |---|---|---|---|---|---|---|---|---|---|
-| PotTor, `runs/quick` | 5 | 749 G | 13.5 deg, 321 deg | 544 G | 810 G | 95 % | 94 % | 96 % of poloidal | +153 / +234 G |
-| Full, `runs/quick_full` | 4 | 412 G | 16.2 deg, 312 deg | 238 G | 481 G | 94 % | 91 % | 96 % of poloidal | +158 / +234 G |
+| PotTor, `runs/quick` | 5 | 731 G | 14.6 deg, 302 deg | 533 G | 792 G | 94 % | 93 % | 96 % of poloidal | +154 / +234 G |
+| Full, `runs/quick_full` | 4 | 385 G | 18.5 deg, 292 deg | 222 G | 466 G | 94 % | 88 % | 95 % of poloidal | +157 / +234 G |
 
 Both reach chi2_r = 1.00 (1.54 without field). Diagnostics from `comp-ana.py` (run in the run folder), B_l from
 `bl_model_zdipy.py` (first moment over +-60 km/s; the letter's +254 G is over +-80 km/s). Stokes V fits
-(`plot_stokesV_zdipy.py runs/quick` -> `figures/stokesIV_quick.png`): the worst nod is at cycle 0.23 (chi2_r 1.67;
+(`plot_stokesV_zdipy.py runs/quick` -> `figures/stokesIV_quick.png`): the worst nod is at cycle 0.23 (chi2_r 1.62;
 observed B_l +354 +- 65 G). `runs/smoke` was the first short test (regularised profiles of the first version), and
 `runs/mean_check` is the line model on the mean profile (`config_mean.yaml`, no fit).
 
-The field is a dipole of 0.75 kG, tilted by 13.5 deg towards longitude 321 deg (phase 0.11), positive at the
+The field is a dipole of 0.73 kG, tilted by 14.6 deg towards longitude 302 deg (phase 0.16), positive at the
 visible pole, mostly poloidal and axisymmetric, as with the v2.0.0 profiles at target 1.05 (0.93 kG, 11.5 deg,
 328 deg; <|B|> 680 G) and in the first version (regularised profiles at chi2_r 1.000: 939 G and 506 G). The model
-recovers 65 % of the observed B_l (52 % at target 1.05; 75 % with the v2.0.0 profiles): maximum-entropy maps
+recovers 66 % of the observed B_l (52 % at target 1.05; 75 % with the v2.0.0 profiles): maximum-entropy maps
 underestimate the field at this S/N, so the field strengths are lower limits, and the strength depends on the
-target (<|B|> 0.54 kG at 1.00, 0.40 kG at 1.05). It also depends on the assumed poloidal geometry (a 0.41 kG
+target (<|B|> 0.53 kG at 1.00, 0.39 kG at 1.05). It also depends on the assumed poloidal geometry (a 0.38 kG
 dipole when the meridional field is left free and penalised), which a ZDI paper has to state; the topology does
 not. The line strength and the rest frame matter less (Set-up): with the v2.0.0 line strength (kL 15.755), <|B|>
-at target 1.05 is 434 G instead of 403 G.
+at target 1.05 is 434 G instead of 403 G (both at P = 3.8411 h).
 
 ## Files
 
@@ -124,3 +124,12 @@ LSD and phases; B_l of the combined profile +268 -> +254 G). The ZDI was redone 
 errors). The topology is the same and the field weaker: at target 1.05 the dipole went from 0.93 to 0.57 kG and
 <|B|> from 680 to 403 G. As the new profiles have no knee in the entropy and the maps under-fit B_l, the target
 was then lowered to 1.00 (dipole 0.75 kG, <|B|> 544 G; Results).
+
+On 2026-12-28 the period changed from 3.8411 +- 0.0044 h (Janó-Muñoz et al. 2026) to 3.8356 +- 0.0010 h (TESS sectors
+4 and 31, Miles-Páez et al. 2023), the most precise published value. By the end of the run the phases are later by
+0.09 and known to 0.016 instead of 0.07; the coverage drops from 80 to 75 %. The map hardly changes: the dipole went
+from 749 to 731 G, its tilt from 13.5 to 14.6 deg, <|B|> from 544 to 533 G and the phase of the positive pole from
+0.11 to 0.16, of which 0.04 only because phase 0 is fixed to the first sequence (the data are on average 27 rotations
+later). A scan of `--period` at fixed `--entropy-target` gives 3.837 +- 0.005 h for PotTor (entropy -766.3) and
+3.833 +- 0.003 h for Full (-270.2; delta chi2 = 1): 3.8356 h is within 1 sigma of both, 3.8411 h is 0.8 and 2.5 sigma
+off. The scan of chi2 targets was redone at the new period, the rest-frame and line-strength tests were not.

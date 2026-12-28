@@ -5,10 +5,12 @@
 # ///
 """Rotational phases of the LP 944-20 Stokes V sequences, and B_l against phase.
 
-Period: P = 3.8411 +- 0.0044 h (SPIRIT zYJ, Janó-Muñoz et al. 2026, arXiv:2610.19902), consistent with the TESS
-3.8446 (+0.0065 -0.0096) h of Lambier et al. (2025, AJ 170, 168). Phases are not connected to those epochs (3 yr
-earlier: thousands of cycles), so phase 0 is the middle of the first sequence. Times are BJD_TDB at the middle of
-each exposure (raw headers: MJD-OBS + EXPTIME/2), for nod A (exposures 1-4) and nod B (5-8) of each sequence.
+Period: P = 3.8356 +- 0.0010 h (TESS sectors 4 and 31, Miles-Páez et al. 2023, MNRAS 521, 952), the most precise of
+the three published values; it agrees with 3.8411 +- 0.0044 h (SPIRIT zYJ, Janó-Muñoz et al. 2026, arXiv:2610.19902;
+used here until 2026-12-28) and with the TESS 3.8446 (+0.0065 -0.0096) h of Lambier et al. (2025, AJ 170, 168). Phases
+are not connected to those epochs (years earlier: thousands of cycles), so phase 0 is the middle of the first
+sequence. Times are BJD_TDB at the middle of each exposure (raw headers: MJD-OBS + EXPTIME/2), for nod A (exposures
+1-4) and nod B (5-8) of each sequence.
 
 B_l and N_l per sequence (A+B) and per nod come from LP944-20_vipere/summary.txt (lsd_bd.py, I normalised to its
 LSD continuum). Each is fitted with a constant and with c0 + c1 cos(2 pi phi) + c2 sin(2 pi phi); an F test gives
@@ -17,7 +19,7 @@ the probability that the sinusoid improves the fit by chance.
 Input : ../../data/reduced/{set}/rawhdr/*.fits, LP944-20_vipere/summary.txt
 Output: LP944-20_vipere/phase/phases.txt, phases.json (for the letter), bl_phase.{png,pdf}
 
-Usage: uv run phase_lp944.py [--period 3.8411] [--eperiod 0.0044]
+Usage: uv run phase_lp944.py [--period 3.8356] [--eperiod 0.0010]
 """
 import argparse
 import glob
@@ -76,8 +78,8 @@ def fit_sine(phi, y, e):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('--period', type=float, default=3.8411, help='rotation period (h)')
-    ap.add_argument('--eperiod', type=float, default=0.0044, help='its uncertainty (h)')
+    ap.add_argument('--period', type=float, default=3.8356, help='rotation period (h)')
+    ap.add_argument('--eperiod', type=float, default=0.0010, help='its uncertainty (h)')
     args = ap.parse_args()
     P, eP = args.period / 24, args.eperiod / 24
     sets = sorted(os.path.basename(d) for d in glob.glob(os.path.join(RUN, 'LP_944-20_J1228_*')))
@@ -103,7 +105,7 @@ def main():
     ncyc = lambda t: (t - T0) / P
 
     lines = [f'# LP 944-20: rotational phases of the ten CRIRES+ J1228 sequences, P = {args.period:.4f} ± {args.eperiod:.4f} h '
-             f'(Janó-Muñoz et al. 2026); phase 0 = middle of the first sequence, BJD_TDB {T0:.5f}',
+             f'(Miles-Páez et al. 2023); phase 0 = middle of the first sequence, BJD_TDB {T0:.5f}',
              f'# phase uncertainty grows as n_cycles x sigma_P / P; with P = {P_ALT} h (Lambier et al. 2025) the phases shift '
              f'by dphi given in the last column',
              f"# {'sequence':34s} {'BJD_mid-2461000':>15s} {'cycles':>7s} {'phi_start':>9s} {'phi_mid':>8s} {'phi_end':>8s} "

@@ -15,7 +15,7 @@ Data (lsd_profiles.py):
   null profiles of the EDPS reduction have chi2_r = 1.144 with the formal errors, 1.000 with them x 1.07; those of
   the earlier cr2res v2.0.0 reduction needed 1.0, and its regularised 1.8 km/s profiles 1.26);
 - phases: ZDIpy has no exposure smearing, so each nod is placed at the middle of its exposures (BJD_TDB), with the
-  letter ephemeris (P = 3.8411 h, T0 = BJD 2461002.5490); the exposures of a nod span 0.09-0.13 cycle.
+  letter ephemeris (P = 3.8356 h, T0 = BJD 2461002.5490); the exposures of a nod span 0.09-0.13 cycle.
 Line model: gauss_width = Doppler width 4.5 km/s and lorentz_width = damping 3.0 x 4.5 = 13.5 km/s (the widths of
 the earlier zdipot map, see README.md), limb darkening 0.4, g 1.315, lambda0 1246.024 nm, R 47 000, and the line strength
 kL = 17.268 fitted to the core of the mean I by calibrate_zdipy.py (chi2_r 3.4 over |v| <= 30 km/s). ZDIpy-UR has no
