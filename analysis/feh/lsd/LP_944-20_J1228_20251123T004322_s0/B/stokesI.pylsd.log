@@ -1,0 +1,14 @@
+../../../../lsd/LP944-20_vipere/LP_944-20_J1228_20251123T004322_s0/B/stokesI.ascii:  38362 wavelength points
+../../masks/feh_I.lin:   1096 x 2 line weights
+Observations are interpreted as intensity
+   135 velocity points in LSD profile from -201.0 to  201.0 km/s
+ 34328 points are used,   4034 are removed
+   951 lines are used in line-pattern matrix
+Mean weight for LSD profile # 1:  7.7507E-02
+Mean weight for LSD profile # 2:  9.6413E-01
+Maximum matrix inversion errors:   1.9984E-15  3.8858E-16
+  0.3 seconds to compute LSD profiles
+MSD=1.0626E-01, MaxDev=4.7962E+01, reduced chi2=3.7069E+01
+LSD error bars are scaled by sqrt(chi2)=6.0884E+00
+Average S/N of LSD profile:    131
+Average S/N of LSD profile:    502
