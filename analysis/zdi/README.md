@@ -29,8 +29,8 @@ lmax 5: `runs/quick` takes about 15 s.
 - Rest frame: v - 1.0 km/s, where the lines are centred (`rest_frame.py` -> `calib/rest_frame.txt`): the mean V is
   antisymmetric about +1.6 +- 1.0 km/s for the atomic lines and +1.0 +- 0.5 km/s for the FeH lines of `../feh/`, and
   the line model fitted to the mean FeH I is centred at +0.9 to +1.15 km/s (with where the 3 km/s bins fall). Blends
-  in the red wing move the atomic I: its core is at +5.4 km/s (Line, below) and its centroid, the v_c of B_l and the
-  rest frame until 2026-12-29, at +7.1 km/s. A frame too far to the red displaces the V signature from the model
+  in the red wing move the atomic I: its core is at +5.4 km/s (Line, below) and its centroid, the centre of the B_l
+  window and the rest frame until 2026-12-29, at +7.1 km/s. A frame too far to the red displaces the V signature from the model
   line, and the map absorbs the offset with a toroidal field: with `lsd_profiles.VC` = -1, +1.05, +3, +5.4 and
   +7.1 km/s (kL 17.268, S/N factor 0.935, target 1.00), the toroidal energy is 0.2, 0.3, 1.4, 3.5 and 5.5 %, the entropy at the target
   -522, -500, -653, -763 and -757, the dipole 673, 659, 738, 760 and 731 G and the phase of its positive pole 0.10,
@@ -83,7 +83,7 @@ Quirks of ZDIpy-UR found on the way (not changed in the code):
 | FeH, PotTor, `runs/feh` | 8 | 1473 G | 12.5 deg, 339 deg | 1026 G | 1748 G | 98.8 % | 94 % | 98 % of poloidal | +341 / +434 G |
 
 All reach chi2_r = 1.00 (1.62 without field for the atoms, 2.67 for FeH). Diagnostics from `comp-ana.py` (run in the run folder), B_l from
-`bl_model_zdipy.py` (first moment over +-60 km/s; the letter's +254 G is over +-80 km/s). Stokes V fits
+`bl_model_zdipy.py` (first moment over +-60 km/s, the window of the letter's B_l since 2026-12-29: +239 G). Stokes V fits
 (`plot_stokesV_zdipy.py runs/quick` -> `figures/stokesIV_quick.png`): the worst nod is at cycle 0.23 (chi2_r 1.39;
 observed B_l +328 +- 62 G). `runs/smoke` was the first short test (regularised profiles of the first version), and
 `runs/mean_check` is the line model on the mean profile (`config_mean.yaml`, no fit).
@@ -111,7 +111,7 @@ centre is at 1.21, as for the atoms. Targets: 1.50: entropy -463, <|B|> 407 G (d
 (785 G); 1.20: -1028, 637 G (921 G); 1.15: -1200, 696 G (1007 G); 1.10: -1429, 770 G (1114 G); 1.05: -1772, 870 G
 (1257 G); 1.00: -2476, 1026 G (1473 G; model B_l 79 % of the observed). The geometry is that of the atomic map
 (tilt 12.5 deg, against 13.8; phase 0.06, against 0.11, and 0.09-0.13 for FeH at targets 1.05-1.20), and the field
-is 1.6 times stronger, as B_l (+473 against +252 G over +-80 km/s, `../feh/lsd/summary.txt`): both scale with the
+is 1.6 times stronger, as B_l (+433 against +237 G over +-60 km/s around +1.0 km/s, `../feh/lsd/summary.txt`): both scale with the
 inverse depth of the LSD I profile, which for FeH relies on the relative depths of the mask lines
 (`../feh/README.md`). Figures: `figures/{ortho,polar,stokesIV}_feh.*` (worst nod at cycle 20.10, chi2_r 1.44);
 `plot_ortho.py --letter feh` -> `../../paper/figures/lp944_zdipy_ortho_feh.pdf`, the letter's Fig. C.2.

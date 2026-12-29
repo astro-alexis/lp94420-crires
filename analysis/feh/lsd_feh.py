@@ -6,7 +6,7 @@
 """LSD of LP 944-20 with two simultaneous mean profiles: the atomic lines of the letter and FeH.
 
 Same spectra, velocity grid (+-201 km/s, 3 km/s steps) and settings (no regularisation) as the letter's LSD
-(../lsd/lsd_bd.py --vipere), and the same normalisation, B_l window (+-80 km/s) and detection criterion (lsd_bd.stats).
+(../lsd/lsd_bd.py --vipere), and the same normalisation, B_l window (+-60 km/s around +1.0 km/s) and detection criterion (lsd_bd.stats).
 pyLSD solves for one mean profile per weight column of the mask, so blends between atomic and FeH lines are shared
 out between the two.
 
@@ -17,7 +17,8 @@ lines have a negative effective Lande factor. TEMP and TAU only set the relative
 the 1200 K layer matched the relative depths of the FeH lines in the observed I best among 1000-2500 K, and is not
 the temperature of the photosphere. The result hardly depends on them: at 1200 K, TAU 2-6 and DMIN
 0.03-0.1 give S/N 34-35 in V and B_l 461-481 G for the mean spectrum; hotter layers match I less well and give a
-shallower I profile (1600 K: S/N 33, 528 G; 2200 K: S/N 29, 640 G).
+shallower I profile (1600 K: S/N 33, 528 G; 2200 K: S/N 29, 640 G). These numbers are from the window used until
+2026-12-29: S/N within +-45 km/s and B_l within +-80 km/s of the I centroid.
 
 Input : ../lsd/LP944-20_vipere/{mean,{set}/{A,B}}/stokes{I,V,N}.ascii, ../lsd/LP944-20_vipere/masks/*.lin
 Output: lsd/masks/feh_{I,Zeeman}.lin, feh_mask.json (lambda0, g0, d0, number of lines)
@@ -45,7 +46,8 @@ OUT = os.path.join(HERE, 'lsd')
 MASKS = os.path.join(OUT, 'masks')
 TEMP, TAU, DMIN, G0 = 1200.0, 3.0, 0.03, 0.5
 ATOMS = (1246.0, 1.315)                                               # lambda0 (nm) and g0 of the letter's mask
-lsd_bd.LINE_HALF = 80.0                                               # km/s, B_l window of the letter
+lsd_bd.LINE_HALF = lsd_bd.TARGETS['LP944-20']['window']                # km/s, B_l window of the letter: +-60 km/s
+lsd_bd.LINE_CENTRE = lsd_bd.TARGETS['LP944-20']['centre']              # around +1.0 km/s
 
 
 def nods():
@@ -122,19 +124,19 @@ def phases():
     return np.array([sets[n.split('/')[0]][n.split('/')[1]] for n in nods()])
 
 
-def signal_to_noise(v, p, k='V', half=45.0):
-    """S/N of the signal in profile k ('V' or 'N') within +-half km/s of the centroid of I."""
+def signal_to_noise(v, p, k='V'):
+    """S/N of the signal in profile k ('V' or 'N') in the B_l window: sqrt(chi2 - n) of the n bins."""
     y, e = lsd_bd.normalised(v, p)[k]
-    q = np.abs(v - lsd_bd.stats(v, p, 1.0, 1.0)['vc']) < half
+    q = np.abs(v - lsd_bd.LINE_CENTRE) < lsd_bd.LINE_HALF
     return np.sqrt(max((y[q]**2 / e[q]**2).sum() - q.sum(), 0))
 
 
-def modulation(j, half=50.0):
+def modulation(j):
     """Amplitude of V in each nod, in units of the V profile of the mean spectrum (least squares over the line; it does
-    not depend on Stokes I), and the fit a0 + a1 cos(2 pi (phase - phi)). j: 0 atoms, 1 FeH."""
+    not depend on Stokes I) in the B_l window, and the fit a0 + a1 cos(2 pi (phase - phi)). j: 0 atoms, 1 FeH."""
     v, prof = profiles('mean')
     t = lsd_bd.normalised(v, prof[j])['V'][0]
-    q = np.abs(v - 5.0) < half
+    q = np.abs(v - lsd_bd.LINE_CENTRE) < lsd_bd.LINE_HALF
     y, e = np.empty(20), np.empty(20)
     for i, name in enumerate(nods()):
         V, eV = lsd_bd.normalised(v, profiles(name)[1][j])['V']
@@ -156,7 +158,7 @@ def modulation(j, half=50.0):
 def collect():
     ref, ph = reference(), phases()
     head = ['# LSD of LP 944-20 with two simultaneous mean profiles, atoms (the mask of the letter) and FeH (lsd_feh.py)',
-            f'# lambda0, g0: atoms {ref[0]}, FeH {ref[1]}; B_l, N_l, FAPs over +-{lsd_bd.LINE_HALF:.0f} km/s, as summary.txt of the letter',
+            f'# lambda0, g0: atoms {ref[0]}, FeH {ref[1]}; B_l, N_l, FAPs over +-{lsd_bd.LINE_HALF:.0f} km/s around {lsd_bd.LINE_CENTRE:+.1f} km/s, as summary.txt of the letter',
             f'{"nod":36s} {"phase":>5s} {"lines":5s} {"depth":>5s} {"vc":>5s} {"B_l":>7s} {"err":>5s} {"N_l":>7s} {"err":>5s} '
             f'{"FAP_V":>8s} {"FAP_N":>8s} {"chiV":>5s} {"chiN":>5s} det']
     rows = [[], []]

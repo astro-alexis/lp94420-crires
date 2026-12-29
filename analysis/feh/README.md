@@ -13,10 +13,13 @@ lines (smoothed to 12 km/s, no model): the individual FeH lines show Zeeman sign
 
 | | atoms | FeH |
 |---|---|---|
-| S/N of the LSD Stokes V signal, mean spectrum (null) | 18 (3) | 35 (1) |
-| nods with a definite / marginal / no detection | 1 / 5 / 14 (letter's own LSD: 2 / 4 / 14) | 15 / 1 / 4 |
-| B_l, first moment over +-80 km/s, mean spectrum | +252 +- 23 G (letter: +254 +- 21 G) | +473 +- 36 G |
-| variation of V with the rotation | 28 +- 8 %, strongest at phase 0.05 +- 0.06 | 40 +- 6 %, at phase 0.09 +- 0.02 |
+| S/N of the LSD Stokes V signal, mean spectrum (null) | 20 (3) | 35 (5) |
+| nods with a definite / marginal / no detection | 2 / 4 / 14 (letter's own LSD: 4 / 5 / 11) | 15 / 2 / 3 |
+| B_l, first moment, mean spectrum | +237 +- 16 G (letter: +239 +- 14 G) | +433 +- 25 G |
+| variation of V with the rotation | 29 +- 8 %, strongest at phase 0.06 +- 0.05 | 39 +- 5 %, at phase 0.09 +- 0.02 |
+
+All are computed over the letter's window, +-60 km/s around +1.0 km/s, since 2026-12-29; it was +-80 km/s around
+the I centroid before (B_l +252 and +473 G, S/N 18 and 35 over +-45 km/s, 1 / 5 / 14 and 15 / 1 / 4 detections).
 
 A ZDI map from the FeH profiles alone (`../zdi/`, `runs/feh`; the letter's Fig. C.2) has the geometry of the atomic
 map and a 1.6 times stronger field, as B_l.
@@ -27,7 +30,8 @@ map and a 1.6 times stronger field, as B_l.
 - B_l is normalised by the equivalent width of the LSD I profile. For FeH its depth follows from the relative depths
   of the mask lines, and it is measured against a pseudo-continuum: a mask with too shallow lines gives too strong a
   field. The layer that sets the depths matters: 461-481 G at 1200 K for peak optical depths of 2-6 and depth cuts of
-  0.03-0.1, 528 G at 1600 K and 640 G at 2200 K (`lsd_feh.py`).
+  0.03-0.1, 528 G at 1600 K and 640 G at 2200 K (`lsd_feh.py`; over the earlier window, +-80 km/s around the I
+  centroid).
 
 ## Method
 

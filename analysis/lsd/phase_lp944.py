@@ -14,7 +14,8 @@ sequence. Times are BJD_TDB at the middle of each exposure (raw headers: MJD-OBS
 
 B_l and N_l per sequence (A+B) and per nod come from LP944-20_vipere/summary.txt (lsd_bd.py, I normalised to its
 LSD continuum). Each is fitted with a constant and with c0 + c1 cos(2 pi phi) + c2 sin(2 pi phi); an F test gives
-the probability that the sinusoid improves the fit by chance.
+the probability that the sinusoid improves the fit by chance, and p_chi2 the same with the errors taken as known (the
+chi2 distribution, two degrees of freedom, of the decrease of chi2; the letter's p for B_l per nod).
 
 Input : ../../data/reduced/{set}/rawhdr/*.fits, LP944-20_vipere/summary.txt
 Output: LP944-20_vipere/phase/phases.txt, phases.json (for the letter), bl_phase.{png,pdf}
@@ -30,7 +31,7 @@ from astropy import units as u
 from astropy.coordinates import EarthLocation, SkyCoord
 from astropy.io import fits
 from astropy.time import Time
-from scipy.stats import f as fdist
+from scipy.stats import chi2 as chi2dist, f as fdist
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, '..', '..', 'data', 'reduced')
@@ -58,7 +59,8 @@ def summary_rows(path):
 
 
 def fit_sine(phi, y, e):
-    """Weighted constant and first-harmonic fits; returns a dict of chi2, F-test probability, amplitude, phase of max."""
+    """Weighted constant and first-harmonic fits; returns a dict of chi2, F-test probability, the probability p_chi2 of
+    the decrease of chi2 with known errors, amplitude, phase of max."""
     w = 1 / e ** 2
     c = np.sum(w * y) / np.sum(w)
     chi_c = np.sum(w * (y - c) ** 2)
@@ -73,6 +75,7 @@ def fit_sine(phi, y, e):
     g = np.array([0, coef[1] / amp, coef[2] / amp]) if amp > 0 else np.zeros(3)
     eamp = np.sqrt(g @ cov @ g)
     return dict(const=c, econst=np.sum(w) ** -0.5, chi_c=chi_c, chi_s=chi_s, n=n, F=F, p=fdist.sf(F, 2, n - 3),
+                p_chi2=chi2dist.sf(chi_c - chi_s, 2),
                 amp=amp, eamp=eamp, phimax=(np.arctan2(coef[2], coef[1]) / (2 * np.pi)) % 1, mean=coef[0])
 
 
@@ -149,7 +152,7 @@ def main():
             fits_[(kind, lab)] = r
             lines.append(f"# {lab} per {kind:8s} (n = {r['n']:2d}): constant {r['const']:+6.1f} ± {r['econst']:4.1f} G, "
                          f"chi2 {r['chi_c']:5.1f}/{r['n'] - 1}; sinusoid: amplitude {r['amp']:5.1f} ± {r['eamp']:4.1f} G, "
-                         f"max at phase {r['phimax']:.2f}, chi2 {r['chi_s']:5.1f}/{r['n'] - 3}, F-test p = {r['p']:.2f}")
+                         f"max at phase {r['phimax']:.2f}, chi2 {r['chi_s']:5.1f}/{r['n'] - 3}, F-test p = {r['p']:.2f}, p_chi2 = {r['p_chi2']:.3f}")
     os.makedirs(OUT, exist_ok=True)
     import json
     gap = max_gap(grid, cov)

@@ -7,9 +7,9 @@
 
 Targets (--target; ../../data/reduced/ holds their CRIRES-POL-MF sets; RVs from SIMBAD; this repository has
 only the LP 944-20 sets, and only their --vipere run):
-  LP944-20   LP 944-20        116.2918  J1228   RV  7.43 km/s   B_l window +-80 km/s
-  LSRJ1835   LSR J1835+3259   115.2882  K2166   RV  8.4  km/s   B_l window +-90 km/s
-  SIMP0136   SIMP J0136+0933  114.27J2  K2166   RV 11.5  km/s   B_l window +-90 km/s
+  LP944-20   LP 944-20        116.2918  J1228   RV  7.43 km/s   B_l window +-60 km/s around +1.0 km/s
+  LSRJ1835   LSR J1835+3259   115.2882  K2166   RV  8.4  km/s   B_l window +-90 km/s around the I centroid
+  SIMP0136   SIMP J0136+0933  114.27J2  K2166   RV 11.5  km/s   B_l window +-90 km/s around the I centroid
 SIMP 0136 is a T2.5 dwarf near 1200 K: the refractory atomic lines of a 2500 K mask should not be in
 its spectrum, so its LSD is a null test rather than a measurement.
 
@@ -49,8 +49,14 @@ Departures from the HIP 67522 recipe:
   - --full (output {target}_full): the full spectrum, for the best V sensitivity. No telluric mask
     and no segment dropped for tellurics or S/N (V/I and N/I do not depend on tellurics, and the errors
     weight the poor pixels); only spikes, V/N outliers, Pa beta/Br gamma and corrupted segments go.
-  - Velocity grid -201.6..201.6 km/s in 1.8 km/s steps; B_l, N_l and FAPs over the target's window around
-    the I centroid (LP 944-20: V spans +-60 km/s).
+  - Velocity grid -201.6..201.6 km/s in 1.8 km/s steps; B_l, N_l and FAPs over the target's window around its
+    line centre, or around the I centroid if it has none. LP 944-20: +-60 km/s around +1.0 km/s, where the mean V is
+    antisymmetric and the FeH lines are centred (../zdi/rest_frame.py): the frame and the fitted window of its ZDI,
+    which V fills. Blends move the I centroid to +7.1 km/s. Until 2026-12-29 the window was +-80 km/s around the I
+    centroid; its bins beyond 60 km/s from +1.0 km/s carry no V signal, but the first moment weights their noise by
+    the largest lever arms. The narrower window gives +239 +- 14 G for all sets (was +254 +- 21 G), 4 definite and
+    5 marginal detections in the 20 nods (was 2 and 4), and B_l > 3 sigma in 15 nods (was 7); B_l is lower because
+    the wings of V beyond 60 km/s are left out.
   - LP 944-20 (J1228 through the 0.4" slit, R ~ 50 000): 3 km/s steps (Nyquist at 6 km/s resolution) and no
     regularisation (--vstep / --regularization override the target's values). The recipe's 1.8 km/s with a
     Tikhonov regularisation of 1 correlates neighbouring bins: their formal errors exceed the scatter (chi2_r
@@ -68,7 +74,7 @@ read it as a Tikhonov regularisation of 1 x the mean diagonal, as in the HIP 675
 
 Usage: uv run lsd_bd.py [--target all|LP944-20|LSRJ1835|SIMP0136] [--sel t2500g4.5.sel]
                         [--steps mask,inputs,run,collect] [--jobs 8] [--exclude H,He,Na,K,Ca]
-                        [--window KMS] [--out DIR] [--sets GLOB] [--vstep KMS] [--regularization R]
+                        [--window KMS] [--centre KMS] [--out DIR] [--sets GLOB] [--vstep KMS] [--regularization R]
 e.g.   uv run lsd_bd.py                                                         (all targets)
        uv run lsd_bd.py --target LP944-20 --exclude H,He --out LP944-20_withK       (keep K I, Ca I)
        uv run lsd_bd.py --target LP944-20 --steps collect --window 100          (only recompute B_l etc.)
@@ -94,10 +100,11 @@ OUT = HERE
 LSD_CMD = 'pylsd'                       # ~/research/pyLSD; drop-in for iLSD/jLSD config files
 C = 299792.458
 
-# targets: set directories in data/, radial velocity (SIMBAD, km/s), half-width of the B_l window (km/s);
+# targets: set directories in data/, radial velocity (SIMBAD, km/s), half-width of the B_l window (km/s) and its
+# centre (km/s; without one, the centroid of I);
 # LSD velocity step (km/s) and regularisation where they differ from VSTEP and REGULARIZATION
 TARGETS = {
-    'LP944-20': dict(sets='LP_944-20_J1228_*', rv=7.43, window=80.0, vstep=3.0, regularization=0.0),
+    'LP944-20': dict(sets='LP_944-20_J1228_*', rv=7.43, window=60.0, centre=1.0, vstep=3.0, regularization=0.0),
     'LSRJ1835': dict(sets='LSR_J1835+3259_K2166_*', rv=8.4, window=90.0),
     'SIMP0136': dict(sets='SIMP_J013656.5+093347.3_K2166_*', rv=11.5, window=90.0),
 }
@@ -130,6 +137,7 @@ REGULARIZATION = 1
 
 # collect, as lsd_v2_plot.py
 LINE_HALF = None                         # km/s, half-width of the line region for B_l, N_l and FAPs (per target)
+LINE_CENTRE = None                       # km/s, its centre and that of the first moments (per target; None: vc)
 CONT_V = 100.0                           # km/s, the I centroid is taken over |v| <= CONT_V
 
 TELL_DIR = os.path.join(HERE, 'telluric')   # SkyCalc cache, shared by all output directories
@@ -494,7 +502,8 @@ def normalised(v, p):
 
 
 def stats(v, p, lam0, g0):
-    """B_l, N_l (first moments), FAPs and centroid of one set of I, V, N profiles, all divided by Ic_LSD."""
+    """B_l, N_l (first moments about v0), FAPs and centroid vc of one set of I, V, N profiles, all divided by Ic_LSD.
+    The line region is |v - v0| < LINE_HALF, with v0 = LINE_CENTRE, or vc if there is none."""
     from scipy.stats import chi2
     ic, vc0 = lsd_continuum(v, p['I'][0])
     p = normalised(v, p)
@@ -503,15 +512,16 @@ def stats(v, p, lam0, g0):
     # centroid of the positive part: noise below the continuum would otherwise move it off a weak or absent line
     wgt = np.clip(depth, 0, None) * (np.abs(v) <= CONT_V)
     vc = np.sum(v * wgt) / np.sum(wgt) if np.sum(wgt) > 0 else vc0
-    line = np.abs(v - vc) < LINE_HALF
+    v0 = vc if LINE_CENTRE is None else LINE_CENTRE
+    line = np.abs(v - v0) < LINE_HALF
     dv = np.gradient(v)
     ew = np.sum(depth * dv * line)
     k = 2.14e11 / (lam0 * g0 * C * ew) if ew > 0 else np.nan        # no line in I: no B_l
-    res = {'depth': depth[line].max(), 'vc': vc, 'ic': ic, 'ew': ew, 'sigV': np.median(p['V'][1][line])}
+    res = {'depth': depth[line].max(), 'vc': vc, 'v0': v0, 'ic': ic, 'ew': ew, 'sigV': np.median(p['V'][1][line])}
     for lab in 'VN':
         y, e = p[lab]
-        res[f'{lab}_l'] = -k * np.sum((v - vc) * y * dv * line)
-        res[f'e{lab}_l'] = k * np.sqrt(np.sum(((v - vc) * e * dv * line) ** 2))
+        res[f'{lab}_l'] = -k * np.sum((v - v0) * y * dv * line)
+        res[f'e{lab}_l'] = k * np.sqrt(np.sum(((v - v0) * e * dv * line) ** 2))
         c_in = np.sum((y[line] / e[line]) ** 2)
         res[f'fap_{lab}'] = chi2.sf(c_in, line.sum())
         res[f'chi_out_{lab}'] = np.sum((y[~line] / e[~line]) ** 2) / (~line).sum()
@@ -555,8 +565,9 @@ def collect(sel, names):
 
     rows = [f'# LSD of {objname} ({setting}), mask {os.path.basename(sel)} without {",".join(EXCLUDE_ELEMENTS)}: '
             f'lambda0 = {lam0:.1f} nm, g0 = {g0:.3f}; '
-            f'line region |v - vc| < {LINE_HALF:.0f} km/s',
-            '# B_l, N_l in G from the first moment (Rees & Semel 1979); FAP from chi2 of V (N) in the line region;',
+            f'line region |v - v0| < {LINE_HALF:.0f} km/s, '
+            + ('v0 = vc' if LINE_CENTRE is None else f'v0 = {LINE_CENTRE:+.1f} km/s'),
+            '# B_l, N_l in G from the first moment about v0 (Rees & Semel 1979); FAP from chi2 of V (N) in the line region;',
             '# det: DD FAP < 1e-5, MD 1e-5..1e-3, ND otherwise (Donati et al. 1997). chi_out: reduced chi2 outside the line.',
             '# sigV: median error of the LSD V profile per 1.8 km/s bin in the line region, in 1e-4 Ic.',
             f'# I, V, N divided by Ic_LSD, the median of the LSD I profile at |v - vc| > {CONT_V:.0f} km/s (specpolFlow '
@@ -609,7 +620,7 @@ def collect(sel, names):
             a = ax[i, j]
             a.fill_between(v, (y - e) * f, (y + e) * f, color='#86b6ef', lw=0)
             a.plot(v, y * f, color='#104281', lw=0.7)
-            a.axvspan(st['vc'] - LINE_HALF, st['vc'] + LINE_HALF, color='0.94', lw=0, zorder=0)
+            a.axvspan(st['v0'] - LINE_HALF, st['v0'] + LINE_HALF, color='0.94', lw=0, zorder=0)
             if k != 'I':
                 a.axhline(0, color='0.5', lw=0.4)
         ax[i, 0].set_ylabel(lab, fontsize=6)
@@ -648,7 +659,7 @@ def data_range(files):
 
 
 def run_target(key, args):
-    global OUT, EXCLUDE_ELEMENTS, LINE_HALF, RV_STAR, WMIN, WMAX, SKY_WMIN, SKY_WMAX, FULL, MIN_KEEP, MIN_SNR, VIPERE
+    global OUT, EXCLUDE_ELEMENTS, LINE_HALF, LINE_CENTRE, RV_STAR, WMIN, WMAX, SKY_WMIN, SKY_WMAX, FULL, MIN_KEEP, MIN_SNR, VIPERE
     global VRANGE, REGULARIZATION
     tgt = TARGETS[key]
     vstep = args.vstep if args.vstep is not None else tgt.get('vstep', VSTEP)
@@ -662,6 +673,7 @@ def run_target(key, args):
     OUT = os.path.abspath(args.out) if args.out else os.path.join(
         HERE, key + ('_vipere' if VIPERE else '_full' if FULL else ''))
     LINE_HALF = args.window if args.window else tgt['window']
+    LINE_CENTRE = args.centre if args.centre is not None else tgt.get('centre')
     RV_STAR = tgt['rv']
     EXCLUDE_ELEMENTS = tuple(x for x in args.exclude.split(',') if x)
     pattern = args.sets or tgt['sets']
@@ -670,7 +682,9 @@ def run_target(key, args):
         files = [f for f in files if all(os.path.exists(os.path.join(
             VIPERE_DIR, os.path.basename(os.path.dirname(f)), f'tell_{n}.fits')) for n in 'AB')]
     names = [os.path.basename(os.path.dirname(f)) for f in files]
-    print(f'== {key}: {len(files)} sets matching {pattern}, RV {RV_STAR} km/s, window +-{LINE_HALF:.0f} km/s -> {OUT}')
+    around = 'the I centroid' if LINE_CENTRE is None else f'{LINE_CENTRE:+.1f} km/s'
+    print(f'== {key}: {len(files)} sets matching {pattern}, RV {RV_STAR} km/s, window +-{LINE_HALF:.0f} km/s around '
+          f'{around} -> {OUT}')
     if not files:
         return
     lo, hi = data_range(files)
@@ -706,6 +720,9 @@ def main():
                     help='divide I by the vipere telluric model (tell_vipere.py) and mask only its deep cores')
     ap.add_argument('--window', type=float, default=None,
                     help="half-width (km/s) of the line region (default: the target's)")
+    ap.add_argument('--centre', type=float, default=None,
+                    help="centre (km/s) of the line region and of the first moments (default: the target's, else the "
+                         "centroid of I)")
     ap.add_argument('--vstep', type=float, default=None,
                     help="LSD velocity step, km/s (default: the target's, else 1.8; the grid spans the whole steps "
                          "within +-201.6 km/s)")

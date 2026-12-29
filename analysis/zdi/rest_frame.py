@@ -2,7 +2,7 @@
 """Rest frame of the ZDI of LP 944-20: where the lines are centred in the LSD profiles (lsd_profiles.VC).
 
 On the weighted means of the 20 nod profiles (setup_lp944.combine), velocities in the frame of the LSD profiles:
-- the centroid of the atomic I over +-80 km/s (../lsd/LP944-20_vipere/summary.txt), the v_c of B_l;
+- the centroid of the atomic I (../lsd/LP944-20_vipere/summary.txt), the centre of the B_l window until 2026-12-29;
 - the centre of the line model of the ZDI fitted to the core of the mean I (calibrate_zdipy.fit: kL and centre free),
   for the atomic lines (the adopted widths, 4.5 km/s and damping 3) and for the FeH lines of ../feh (LSD of atomic and
   FeH lines together; 4.5 km/s and damping 2, the best FeH shape, at the lambda0 and g0 of the FeH mask);
@@ -66,7 +66,7 @@ def line_centre(prof, name, shape, **line):
 def main():
     atoms, feh = means()
     (la, ga), (lf, gf) = X.reference()
-    rows = [('centroid of the atomic I over +-80 km/s (v_c of B_l)', f'{S.VC_I:+.2f}')]
+    rows = [('centroid of the atomic I (centre of the B_l window until 2026-12-29)', f'{S.VC_I:+.2f}')]
     c, kl, x2 = line_centre(atoms, 'atoms', C.ADOPTED)
     rows.append((f'atomic I, line model {C.ADOPTED[0]} km/s, damping {C.ADOPTED[1]} (kL {kl:.2f}, chi2_r {x2:.1f})',
                  f'{c:+.2f}'))

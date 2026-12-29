@@ -31,10 +31,10 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 LSD = os.path.join(ROOT, 'analysis', 'lsd')                    # lsd_bd.py and the LSD runs
 DATA = os.path.join(ROOT, 'data', 'reduced')                   # CRIRES-POL-MF sets
 sys.path.insert(0, LSD)
-from lsd_bd import normalised                                   # noqa: E402  the B_l convention of lsd_bd.py
+from lsd_bd import normalised, TARGETS                          # noqa: E402  the B_l convention of lsd_bd.py
 RUN = os.path.join(LSD, 'LP944-20_vipere')
 C = 299792.458
-LINE_HALF, CONT_V = 80.0, 100.0          # km/s, as lsd_bd.py for LP 944-20
+LINE_HALF, LINE_CENTRE = TARGETS['LP944-20']['window'], TARGETS['LP944-20']['centre']   # km/s: the B_l window
 
 plt.rcParams['pdf.fonttype'] = 42
 plt.rcParams.update({'font.family': 'ABC Favorit Edu', 'mathtext.fontset': 'custom', 'mathtext.rm': 'ABC Favorit Edu',
@@ -105,7 +105,7 @@ fig, ax = plt.subplots(3, 1, figsize=(3.46, 3.9), sharex=True, layout='constrain
                        gridspec_kw={'height_ratios': [1.2, 1, 1]})
 for a, k, sc, lab in zip(ax, 'IVN', (1, 1e4, 1e4), ('$I/I_c$', '$V/I_c$ ($10^{-4}$)', '$N/I_c$ ($10^{-4}$)')):
     y, e = allp[k]
-    a.axvspan(vc - LINE_HALF, vc + LINE_HALF, color='0.93', lw=0, zorder=0)
+    a.axvspan(LINE_CENTRE - LINE_HALF, LINE_CENTRE + LINE_HALF, color='0.93', lw=0, zorder=0)
     a.fill_between(v, (y - e) * sc, (y + e) * sc, color=LIGHT, lw=0)
     a.plot(v, y * sc, color=BLUE, lw=0.8)
     if k != 'I':
@@ -178,7 +178,7 @@ nums = {
     'lines_used_per_nod': [min(nlines), max(nlines)], 'snr_pix_nod_used_segments': [float(np.percentile(snr, 5)), float(np.percentile(snr, 95))],
     'segments_vipere': sum('used (vipere)' in l for l in q), 'segments_skycalc': sum('used (skycalc)' in l for l in q),
     'segments_dropped': sum('dropped' in l for l in q), 'segment_nods': len(q),
-    'all_sets': res['all'], 'centroid_kms': float(vc),
+    'all_sets': res['all'], 'centroid_kms': float(vc), 'bl_window_kms': {'centre': LINE_CENTRE, 'half_width': LINE_HALF},
     'per_set_bl_range': [float(bl.min()), float(bl.max())], 'n_DD': sum(res[s]['det'] == 'DD' for s in sets),
     'n_MD': sum(res[s]['det'] == 'MD' for s in sets), 'per_set_chi2_about_all': chi2_sets,
     'per_set_max_dev_sigma': float(np.max(np.abs(bl - res['all']['bl']) / ebl)),
