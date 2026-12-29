@@ -5,7 +5,10 @@ From the vipere-mode LSD run of the letter (../lsd/LP944-20_vipere/{set}/{A,B}/s
 3 km/s steps, no regularisation):
 - normalisation: profiles are divided by Ic_LSD, the continuum of each profile's own LSD Stokes I
   (lsd_bd.lsd_continuum, as for B_l);
-- rest frame: velocities minus VC, the centroid of the combined Stokes I (summary.txt, 'all' row: +7.1 km/s);
+- rest frame: velocities minus VC = +1.0 km/s, the centre of the FeH lines (../feh) in the mean I (+0.9 to +1.15 km/s,
+  with the binning) and V (+1.0 +- 0.5), and of the atomic lines in the mean V (+1.6 +- 1.0; rest_frame.py).
+  The centroid of the combined atomic I (VC_I, +7.1 km/s, summary.txt), the rest frame until 2026-12-29, is moved
+  to the red by blends;
 - window: |v - VC| <= VWIN;
 - rotation cycles E = (BJD_TDB - T0)/P with the ephemeris of ../lsd/phase_lp944.py (P = 3.8356 h, phase 0 at the
   middle of the first sequence, BJD 2461002.5490), from the raw headers of each nod's exposures.
@@ -34,8 +37,9 @@ T0 = EPHEM['T0_bjd_tdb']
 MASK = fits.getdata(glob.glob(os.path.join(RUN, 'masks', '*_atmo.fits'))[0], 1)
 LINE_CENTRE = float(np.mean(MASK['Wavelength']))     # nm, 1246.02 (lambda0 of the B_l normalisation)
 SPECTRAL_R = 47000.0                                  # 0.4" slit, 6.8 px (letter)
-VC = next(float(l.split()[4]) for l in open(os.path.join(RUN, 'summary.txt'))
-          if l.startswith('all '))                    # km/s, centroid of the combined I (summary.txt, all sets)
+VC_I = next(float(l.split()[4]) for l in open(os.path.join(RUN, 'summary.txt'))
+            if l.startswith('all '))                  # km/s, centroid of the combined atomic I (summary.txt): +7.1
+VC = 1.0                                              # km/s, rest frame: centre of the FeH lines and of V (rest_frame.py)
 VWIN = 60.0                                           # km/s
 
 

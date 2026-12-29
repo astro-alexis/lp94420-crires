@@ -97,7 +97,8 @@ ratio method cancels this to first order, so it costs S/N, not V.
 
 ## Open points
 
-- the +2.4 km/s shift of the I centroid (Fig. 1): the ZDI uses it as its rest frame;
+- the +2.4 km/s shift of the I centroid (Fig. 1): the ZDI used it as its rest frame until 2026-12-29 (now +1.0 km/s,
+  where V and the FeH lines are centred: `../analysis/zdi/README.md`);
 - the excess V outside the line (χ²_r 1.7) is in both reductions, so it is not a reduction artefact;
 - the extraction height: 20 px (paper's choice, kept here for the comparison) vs 32 px (EDPS default), which
   matters for drifting sequences such as 2025-12-03 03:27;

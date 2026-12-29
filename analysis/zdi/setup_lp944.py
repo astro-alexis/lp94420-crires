@@ -9,8 +9,8 @@ in 323ca0e). Restored unchanged into this folder (zdipy.py, core/, utils/, plot*
 Data (lsd_profiles.py):
 - profiles: the 20 per-nod LSD profiles of the letter (vipere run, 3 km/s steps, no regularisation), I, V and N
   divided by Ic_LSD of each profile;
-- rest frame: v - VC, the centroid of the combined I (+7.1 km/s); ZDIpy keeps |v| <= 60 km/s (velocity_start/end),
-  40 bins per profile;
+- rest frame: v - VC, the centre of the FeH lines and of the mean V of the atomic and FeH lines (+1.0 km/s,
+  rest_frame.py; until 2026-12-29 the centroid of the combined I, +7.1 km/s, which blends move to the red); ZDIpy keeps |v| <= 60 km/s (velocity_start/end), 40 bins per profile;
 - errors: one value per profile, the median error within +-60 km/s, divided by the S/N factor (default 0.935: the
   null profiles of the EDPS reduction have chi2_r = 1.144 with the formal errors, 1.000 with them x 1.07; those of
   the earlier cr2res v2.0.0 reduction needed 1.0, and its regularised 1.8 km/s profiles 1.26);
@@ -18,7 +18,8 @@ Data (lsd_profiles.py):
   letter ephemeris (P = 3.8356 h, T0 = BJD 2461002.5490); the exposures of a nod span 0.09-0.13 cycle.
 Line model: gauss_width = Doppler width 4.5 km/s and lorentz_width = damping 3.0 x 4.5 = 13.5 km/s (the widths of
 the earlier zdipot map, see README.md), limb darkening 0.4, g 1.315, lambda0 1246.024 nm, R 47 000, and the line strength
-kL = 17.268 fitted to the core of the mean I by calibrate_zdipy.py (chi2_r 3.4 over |v| <= 30 km/s). ZDIpy-UR has no
+kL = 17.191 fitted to the core of the mean I by calibrate_zdipy.py, with the line centre free (+5.43 km/s: the
+blends move the I profile 4.4 km/s redward of the rest frame; chi2_r 2.4 over |v| <= 30 km/s). ZDIpy-UR has no
 f_I (Stokes I always sees the full field; only V is fitted here) and f_V = 1.
 
 Writes data/<set>_<nod>.lsd, data/mean.lsd, config_lp944.yaml (20 nods) and config_mean.yaml (the mean profile, no
@@ -112,7 +113,7 @@ def main():
     ap.add_argument('--exclude', nargs='*', default=(), help='sequences to leave out (substring of the set name)')
     ap.add_argument('--gauss', type=float, default=4.5, help='Doppler width, km/s')
     ap.add_argument('--damping', type=float, default=3.0, help='lorentz_width / gauss_width')
-    ap.add_argument('--strength', type=float, default=17.268,
+    ap.add_argument('--strength', type=float, default=17.191,
                     help='line strength kL fitted to the core of the mean I (calibrate_zdipy.py); 0: ZDIpy\'s '
                          'auto_estimate_strength (equivalent width over the whole synthesis range)')
     ap.add_argument('--geometry', default='PotTor', choices=('PotTor', 'Full', 'Poloidal', 'Potential'),

@@ -1,0 +1,7 @@
+# Line centres in the mean LSD profiles of LP 944-20 (20 nods), km/s in the frame of the LSD profiles (rest_frame.py)
+centroid of the atomic I over +-80 km/s (v_c of B_l)                                 +7.10
+atomic I, line model 4.5 km/s, damping 3.0 (kL 17.19, chi2_r 2.4)                    +5.43
+FeH I, line model 4.5 km/s, damping 2.0 (kL 6.47, chi2_r 5.4)                        +1.15
+centre of antisymmetry of the atomic V                                               +1.6 +- 1.0
+centre of antisymmetry of the FeH V                                                  +1.0 +- 0.5
+adopted rest frame (lsd_profiles.VC)                                                 +1.00

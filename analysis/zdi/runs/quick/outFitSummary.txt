@@ -1,5 +1,4 @@
-it   1  entropy       0.00000  chi2   1.536116  Test   0.500000 meanBright  1.0000000 meanSpot  0.0000000 meanMag     0.0000
-it   2  entropy    -158.23526  chi2   1.155774  Test   0.000023 meanBright  1.0000000 meanSpot  0.0000000 meanMag   241.3291
-it   3  entropy    -527.60331  chi2   1.025703  Test   0.000088 meanBright  1.0000000 meanSpot  0.0000000 meanMag   451.2010
-it   4  entropy    -761.74456  chi2   0.999994  Test   0.027183 meanBright  1.0000000 meanSpot  0.0000000 meanMag   537.8892
-it   5  entropy    -757.39107  chi2   0.999999  Test   0.000020 meanBright  1.0000000 meanSpot  0.0000000 meanMag   533.3301
+it   1  entropy       0.00000  chi2   1.531503  Test   0.500000 meanBright  1.0000000 meanSpot  0.0000000 meanMag     0.0000
+it   2  entropy    -161.91247  chi2   1.132267  Test   0.000027 meanBright  1.0000000 meanSpot  0.0000000 meanMag   250.7915
+it   3  entropy    -506.73341  chi2   0.999961  Test   0.022313 meanBright  1.0000000 meanSpot  0.0000000 meanMag   462.2482
+it   4  entropy    -503.01190  chi2   0.999999  Test   0.000001 meanBright  1.0000000 meanSpot  0.0000000 meanMag   461.3213
