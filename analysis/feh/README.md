@@ -6,7 +6,10 @@ spectra of `../lsd/LP944-20_vipere/` and their mean.
 
 ## Result
 
-![LSD profiles of the atomic and FeH lines of the mean spectrum](figures/feh_lsd.png)
+![LSD profiles of the atomic and FeH lines, and the mean spectrum around five FeH lines](figures/feh_lsd_lines.png)
+
+Left, the LSD profiles of the mean spectrum; middle and right, the mean spectrum itself around three Q4 and two P4
+lines (smoothed to 12 km/s, no model): the individual FeH lines show Zeeman signatures.
 
 | | atoms | FeH |
 |---|---|---|
@@ -14,6 +17,9 @@ spectra of `../lsd/LP944-20_vipere/` and their mean.
 | nods with a definite / marginal / no detection | 1 / 5 / 14 (letter's own LSD: 2 / 4 / 14) | 15 / 1 / 4 |
 | B_l, first moment over +-80 km/s, mean spectrum | +252 +- 23 G (letter: +254 +- 21 G) | +473 +- 36 G |
 | variation of V with the rotation | 28 +- 8 %, strongest at phase 0.05 +- 0.06 | 40 +- 6 %, at phase 0.09 +- 0.02 |
+
+A ZDI map from the FeH profiles alone (`../zdi/`, `runs/feh`; the letter's Fig. C.2) has the geometry of the atomic
+map and a 1.6 times stronger field, as B_l.
 
 ## Field strength: not a precise value
 
@@ -46,7 +52,7 @@ Branch names follow Afram et al.: the index is Omega + 1/2, so Q4 has Omega = 7/
 |---|---|
 | `feh_lines.py` | lines, Lande factors and depths of the mask lines; run on its own, it checks the factors against Tables 2 and 3 of Afram et al. |
 | `lsd_feh.py` | mask, pyLSD runs (the `pylsd` command, as `../lsd/lsd_bd.py`) and `lsd/summary.txt`; about 7 s |
-| `plot_feh.py` | the figure -> `figures/feh_lsd.{pdf,png}` |
+| `plot_feh.py` | the figure -> `figures/feh_lsd_lines.{pdf,png}`; `--letter` -> `../../paper/figures/lp944_feh_lsd_lines.pdf` (the letter's Fig. C.1) |
 | `lsd/` | masks, and for the mean spectrum and each nod the configurations, profiles and logs; each `.lsd` file has two profiles, atoms first, FeH second |
 | `linelist/` | MoLLIST line list of 56Fe1H in ExoMol format, unchanged from [Zenodo 5362929](https://doi.org/10.5281/zenodo.5362929), **CC-BY 4.0** (Dulick et al. 2003; Wende et al. 2010; Bernath 2020) |
 

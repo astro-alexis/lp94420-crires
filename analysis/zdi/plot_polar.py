@@ -16,6 +16,9 @@ max |B| 810.5 G for runs/quick). Phase = 1 - longitude / 360 deg (ZDIpy's conven
     python3 plot_polar.py [runs ...]     # default: quick quick_full -> figures/polar_<run>.{png,pdf}
 
 The letter shows the map in orthographic projection instead (plot_ortho.py, which takes its colour scale from here).
+One colour scale for all maps (atomic and FeH), so that their strengths compare directly: ColorBrewer RdBu, bins of
+250 G centred on multiples of 250 G (white for |B| < 125 G), up to +-1875 G, which covers the strongest map (FeH,
+1.74 kG). Until 2026-12-29 it was the RU Lup paper's (bwr, +-1 kG in uneven bins).
 """
 import argparse
 import os
@@ -33,8 +36,10 @@ sys.path.insert(0, HERE)
 import core.magneticGeom as MG  # noqa: E402
 
 INC = 55.0                                          # deg, as the runs
-BOUNDS = [-1000, -900, -700, -500, -300, -100, 100, 300, 500, 700, 900, 1000]   # G, as RU Lup
-TICKS = [-1000, -500, 0, 500, 1000]
+BOUNDS = list(np.arange(-1875, 1876, 250))           # G: 15 bins of 250 G, the middle one white
+TICKS = [-1500, -1000, -500, 0, 500, 1000, 1500]
+TICK_LABELS = [f'{t / 1000:g}'.replace('-', '\u2212') for t in TICKS]   # in kG: short enough for the letter's bar
+CMAP = 'RdBu_r'                                      # ColorBrewer, diverging, near-white middle
 COMPONENTS = (('radial', 'Radial field'), ('azimuthal', 'Azimuthal field'), ('meridional', 'Meridional field'))
 LAT_CIRCLES = (30, 60)                              # colatitudes (deg) of the faint circles: latitudes +60, +30
 TICK_COLOR = '#323232'
@@ -87,7 +92,7 @@ def plot(run, out, title=None):
     clat, lon, comps = field(run)
     phases = obs_phases(run)
     vis = 90.0 + INC
-    cmap = ListedColormap(plt.get_cmap('bwr')(np.linspace(0, 1, len(BOUNDS) - 1)))
+    cmap = ListedColormap(plt.get_cmap(CMAP)(np.linspace(0, 1, len(BOUNDS) - 1)))
     norm = BoundaryNorm(BOUNDS, ncolors=len(BOUNDS) - 1)
     fig = plt.figure(figsize=(6.9, 2.5))
     gs = fig.add_gridspec(1, 3, wspace=0.55, left=0.03, right=0.88, top=0.84, bottom=0.06)
@@ -100,7 +105,8 @@ def plot(run, out, title=None):
     box = ax.get_position()                                               # the colour bar next to the last map
     cax = fig.add_axes([box.x1 + 0.07, box.y0 + 0.15 * box.height, 0.012, 0.7 * box.height])
     cb = fig.colorbar(pcm, cax=cax, ticks=TICKS, spacing='proportional')
-    cb.set_label('Magnetic field (G)')
+    cb.set_ticklabels(TICK_LABELS)
+    cb.set_label('Magnetic field (kG)')
     if title:
         fig.suptitle(title, fontsize=9, y=1.04)
     for ext in ('pdf', 'png'):
@@ -111,9 +117,9 @@ def plot(run, out, title=None):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument('runs', nargs='*', default=['quick', 'quick_full'])
+    ap.add_argument('runs', nargs='*', default=['quick', 'quick_full', 'feh'])
     args = ap.parse_args()
-    names = {'quick': 'PotTor', 'quick_full': 'Full'}
+    names = {'quick': 'PotTor', 'quick_full': 'Full', 'feh': 'FeH lines, PotTor'}
     for run in args.runs:
         plot(os.path.join(HERE, 'runs', run), os.path.join(HERE, 'figures', f'polar_{run}'),
              title=f'LP 944-20, ZDIpy-UR, {names.get(run, run)} (runs/{run}), i = {INC:g}°')

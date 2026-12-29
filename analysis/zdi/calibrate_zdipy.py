@@ -17,6 +17,7 @@ ZDIpy writes <profile>.model next to it; the shapes run in parallel, one thread 
 the FeH lines.
 
     python3 calibrate_zdipy.py      # -> calib/calibration.txt, calibration.png; prints the best and the adopted shape
+    python3 calibrate_zdipy.py --lines feh      # the FeH profile (data_feh/mean.lsd) -> calib/calibration_feh.*
 """
 import os
 
@@ -39,12 +40,15 @@ import zdipy  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'calib')
 TMP = os.path.join(OUT, 'tmp')
+LINES = {'atoms': ('data', 'config_mean.yaml', (4.5, 3.0), 'calibration'),        # mean profile folder, config,
+         'feh': ('data_feh', 'config_feh_mean.yaml', (4.5, 2.0), 'calibration_feh')}  # adopted shape, output name
 MEAN = os.path.join(HERE, 'data', 'mean.lsd')          # written by setup_lp944.py, in the rest frame
 CONFIG = os.path.join(HERE, 'config_mean.yaml')
 CORE = 30.0                                            # km/s, half-width of the fitted core
 SHIFTS = np.arange(-6.0, 12.01, 0.25)                  # km/s, observed line centre relative to the rest frame
 SHAPES = [(gw, damp) for gw in (3.5, 4.5, 5.5, 6.5, 8.0) for damp in (0.95, 1.5, 2.0, 3.0, 5.0)]
 ADOPTED = (4.5, 3.0)                                   # the widths of the ZDI (setup_lp944.py)
+NAME = 'calibration'
 WORKERS = 8
 
 
@@ -106,10 +110,17 @@ def fit(config, o, gw, damp):
 
 
 def calibrate(shape):
-    return fit(job_config(MEAN, os.path.join(TMP, '{}_{}'.format(*shape))), np.loadtxt(MEAN, skiprows=2), *shape)
+    tmp = os.path.join(TMP, '{}_{}_{}'.format(NAME, *shape))
+    return fit(job_config(MEAN, tmp), np.loadtxt(MEAN, skiprows=2), *shape)
 
 
 def main():
+    global MEAN, CONFIG, ADOPTED, NAME
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument('--lines', default='atoms', choices=tuple(LINES))
+    folder, config, ADOPTED, NAME = LINES[ap.parse_args().lines]
+    MEAN, CONFIG = os.path.join(HERE, folder, 'mean.lsd'), os.path.join(HERE, config)
     o = np.loadtxt(MEAN, skiprows=2)
     with ProcessPoolExecutor(min(WORKERS, os.cpu_count())) as ex:
         rows = list(ex.map(calibrate, SHAPES))
@@ -119,8 +130,8 @@ def main():
               f'all {r["chi2_all"]:6.2f}')
     best = min(rows, key=lambda r: r['chi2'])
     adopted = next(r for r in rows if (r['gauss'], r['damping']) == ADOPTED)
-    with open(os.path.join(OUT, 'calibration.txt'), 'w') as f:
-        f.write(f'# ZDIpy-UR line-model calibration on the mean I of LP 944-20 (data/mean.lsd), zero field; observed '
+    with open(os.path.join(OUT, f'{NAME}.txt'), 'w') as f:
+        f.write(f'# ZDIpy-UR line-model calibration on the mean I of LP 944-20 ({folder}/mean.lsd), zero field; observed '
                 f'depth {1 - o[np.abs(o[:, 0]) <= 60, 1].min():.4f}\n'
                 f'# kL and line centre fitted to the core (|v| <= {CORE:.0f} km/s about the centre); chi2_r all = the '
                 f'+-60 km/s window, for reference\n'
@@ -147,7 +158,7 @@ def main():
     ax.set_xlabel(f'Velocity − {S.VC:.2f} (rest frame, dotted) [km s$^{{-1}}$]')
     ax.set_ylabel('I / I$_c$')
     ax.legend(fontsize=7, title='centres in the LSD frame (km/s)', title_fontsize=7)
-    fig.savefig(os.path.join(OUT, 'calibration.png'), dpi=180)
+    fig.savefig(os.path.join(OUT, f'{NAME}.png'), dpi=180)
 
 
 if __name__ == '__main__':

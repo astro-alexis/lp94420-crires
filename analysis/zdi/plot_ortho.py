@@ -14,6 +14,7 @@ mu = sin i sin c cos d + cos i cos c > 0.
 
     python3 plot_ortho.py [runs ...]     # default: quick quick_full -> figures/ortho_<run>.{png,pdf}
     python3 plot_ortho.py --letter       # quick, 0.6 x text width -> ../../paper/figures/lp944_zdipy_ortho.pdf
+    python3 plot_ortho.py --letter feh   # the FeH map -> ../../paper/figures/lp944_zdipy_ortho_feh.pdf
 """
 import argparse
 import os
@@ -29,7 +30,7 @@ from matplotlib.patches import Circle
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import core.magneticGeom as MG  # noqa: E402
-from plot_polar import BOUNDS, TICKS, COMPONENTS, INC  # noqa: E402  (also sets the rcParams: ABC Favorit Edu, 8 pt)
+from plot_polar import BOUNDS, TICKS, TICK_LABELS, CMAP, COMPONENTS, INC  # noqa: E402  (also sets the rcParams: ABC Favorit Edu, 8 pt)
 
 PHASES = (0.0, 0.25, 0.5, 0.75)
 LATITUDES = ((0, 0.7, 1.0), (-30, 0.3, 0.5), (30, 0.3, 0.5), (60, 0.3, 0.5))   # latitude, line width, alpha
@@ -59,7 +60,7 @@ def plot(run, out, title=None, letter=False, nclat=180, nlon=360):
     LONe, CLe = np.meshgrid(lon_e, clat_e)
     LONc, CLc = np.meshgrid(0.5 * (lon_e[1:] + lon_e[:-1]), 0.5 * (clat_e[1:] + clat_e[:-1]))
     comps = field(run, CLc, LONc)
-    cmap = ListedColormap(plt.get_cmap('bwr')(np.linspace(0, 1, len(BOUNDS) - 1)))
+    cmap = ListedColormap(plt.get_cmap(CMAP)(np.linspace(0, 1, len(BOUNDS) - 1)))
     cmap.set_bad('none')                                                # the far side is not drawn
     norm = BoundaryNorm(BOUNDS, ncolors=len(BOUNDS) - 1)
     fig, axes = plt.subplots(len(COMPONENTS), len(PHASES), figsize=(4.25, 3.6) if letter else (6.6, 5.1))
@@ -91,15 +92,17 @@ def plot(run, out, title=None, letter=False, nclat=180, nlon=360):
     if letter:                                                          # colour bar below the 3 x 4 views
         fig.subplots_adjust(left=0.06, right=0.995, bottom=0.17, top=0.93, wspace=0.03, hspace=0.04)
         cax = fig.add_axes([0.28, 0.075, 0.5, 0.025])
-        fig.colorbar(pcm, cax=cax, orientation='horizontal', ticks=TICKS).set_label('Magnetic field (G)')
+        cb = fig.colorbar(pcm, cax=cax, orientation='horizontal', ticks=TICKS)
     else:
         fig.subplots_adjust(left=0.04, right=0.87, bottom=0.01, top=0.95, wspace=0.04, hspace=0.06)
         box = axes[1, -1].get_position()
         cax = fig.add_axes([box.x1 + 0.035, box.y0 - 0.1 * box.height, 0.015, 1.2 * box.height])
-        fig.colorbar(pcm, cax=cax, ticks=TICKS).set_label('Magnetic field (G)')
+        cb = fig.colorbar(pcm, cax=cax, ticks=TICKS)
+    cb.set_ticklabels(TICK_LABELS)
+    cb.set_label('Magnetic field (kG)')
     if title:
         fig.suptitle(title, fontsize=9, y=1.02)
-    for ext in ('pdf',) if out.endswith('lp944_zdipy_ortho') else ('pdf', 'png'):
+    for ext in ('pdf',) if letter else ('pdf', 'png'):
         fig.savefig(f'{out}.{ext}', dpi=300, bbox_inches='tight')
     plt.close(fig)
     print(f'wrote {out}')
@@ -107,15 +110,17 @@ def plot(run, out, title=None, letter=False, nclat=180, nlon=360):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument('runs', nargs='*', default=['quick', 'quick_full'])
-    ap.add_argument('--letter', action='store_true', help='runs/quick -> ../../paper/figures/lp944_zdipy_ortho.pdf')
+    ap.add_argument('runs', nargs='*', default=None, help='runs/<run> (default: quick quick_full feh)')
+    ap.add_argument('--letter', action='store_true',
+                    help='quick (or the runs given) -> ../../paper/figures/lp944_zdipy_ortho[_<run>].pdf')
     args = ap.parse_args()
     if args.letter:
-        plot(os.path.join(HERE, 'runs', 'quick'), os.path.join(HERE, '..', '..', 'paper', 'figures', 'lp944_zdipy_ortho'),
-             letter=True)
+        for run in args.runs or ['quick']:
+            name = 'lp944_zdipy_ortho' + ('' if run == 'quick' else f'_{run}')
+            plot(os.path.join(HERE, 'runs', run), os.path.join(HERE, '..', '..', 'paper', 'figures', name), letter=True)
         return
-    names = {'quick': 'PotTor', 'quick_full': 'Full'}
-    for run in args.runs:
+    names = {'quick': 'PotTor', 'quick_full': 'Full', 'feh': 'FeH lines, PotTor'}
+    for run in args.runs or ['quick', 'quick_full', 'feh']:
         plot(os.path.join(HERE, 'runs', run), os.path.join(HERE, 'figures', f'ortho_{run}'),
              title=f'LP 944-20, ZDIpy-UR, {names.get(run, run)} (runs/{run}), i = {INC:g}°')
 

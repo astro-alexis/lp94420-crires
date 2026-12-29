@@ -2,7 +2,8 @@
 """The LSD profiles of LP 944-20 for ZDI: per-nod profiles, rest frame, window and rotation cycles (for setup_lp944.py).
 
 From the vipere-mode LSD run of the letter (../lsd/LP944-20_vipere/{set}/{A,B}/stokes{I,V,N}.lsd, lsd_bd.py --vipere:
-3 km/s steps, no regularisation):
+3 km/s steps, no regularisation), and for FeH from the LSD of atomic and FeH lines together (../feh/lsd, same spectra,
+grid and settings; feh_profile):
 - normalisation: profiles are divided by Ic_LSD, the continuum of each profile's own LSD Stokes I
   (lsd_bd.lsd_continuum, as for B_l);
 - rest frame: velocities minus VC = +1.0 km/s, the centre of the FeH lines (../feh) in the mean I (+0.9 to +1.15 km/s,
@@ -26,6 +27,7 @@ from astropy.time import Time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LSD = os.path.join(os.path.dirname(HERE), 'lsd')                               # analysis/lsd
+FEH = os.path.join(os.path.dirname(HERE), 'feh')                               # analysis/feh
 DATA = os.path.abspath(os.path.join(HERE, '..', '..', 'data', 'reduced'))     # CRIRES-POL-MF sets
 sys.path.insert(0, LSD)
 from lsd_bd import lsd_continuum  # noqa: E402,F401  (the B_l convention of lsd_bd.py; used by setup_lp944.py)
@@ -55,6 +57,24 @@ def nod_profile(setname, nod):
     vv, V, eV = load(os.path.join(d, 'stokesV.lsd'))
     assert np.allclose(v, vv)
     return v, 1.0 - dep, edep, V, eV
+
+
+def _lsd_feh():
+    if FEH not in sys.path:
+        sys.path.insert(0, FEH)
+    import lsd_feh
+    return lsd_feh
+
+
+def feh_profile(setname, nod):
+    """v, I (not depth), eI, V, eV, N, eN of the FeH profile of one nod, raw (divided by the spectrum continuum)."""
+    v, p = _lsd_feh().profiles(f'{setname}/{nod}')
+    return (v, *p[1]['I'], *p[1]['V'], *p[1]['N'])
+
+
+def feh_reference():
+    """lambda0 (nm) and g0 of the FeH mask, the normalisation of its LSD profiles."""
+    return _lsd_feh().reference()[1]
 
 
 def bjd(mjd_utc, hdr):

@@ -6,6 +6,7 @@ equivalent width of the observed Stokes I of the same profile (already divided b
 outObserved.dat (v, I, sigI, V, sigV; blocks separated by blank lines), model V from outLineModels.dat (#cycle blocks).
 
     python3 bl_model_zdipy.py runs/quick
+    python3 bl_model_zdipy.py runs/feh --feh       # lambda0 and g0 of the FeH mask
 """
 import os
 import sys
@@ -54,7 +55,11 @@ def read_models(path):
 
 
 def main():
+    global LAM0, G0
     run = sys.argv[1]
+    if '--feh' in sys.argv[2:]:
+        import lsd_profiles
+        LAM0, G0 = lsd_profiles.feh_reference()
     obs = read_obs(os.path.join(run, 'outObserved.dat'))
     cyc, mod = read_models(os.path.join(run, 'outLineModels.dat'))
     print(f'{run}: B_l (G) over |v| <= 60 km/s, I and V / Ic_LSD; model V from outLineModels.dat')

@@ -20,4 +20,5 @@ paper/*.synctex.gz
 # ZDIpy-UR by-products, rewritten by every run: the model written next to each input profile (from whichever run
 # was last; each run's own models are runs/<name>/outLineModels.dat), and calibrate_zdipy.py's scratch run
 analysis/zdi/data/*.model
+analysis/zdi/data_feh/*.model
 analysis/zdi/calib/tmp/
