@@ -13,8 +13,9 @@ out between the two.
 Mask: the letter's atomic lines, unchanged, in the first column; in the second the FeH lines of feh_lines.py deeper
 than DMIN for an LTE layer at TEMP with a peak optical depth TAU, J'' <= 25.5. Weights as in the letter: d/d0 for I,
 d lambda g / (d0 lambda0 g0) for V and N, with d0 and lambda0 the means over the FeH lines and g0 = 0.5. Half of the
-lines have a negative effective Lande factor. TEMP and TAU come from Stokes I alone (direct_feh.py): they describe the
-relative depths of the lines, not the photosphere. The result hardly depends on them: at 1200 K, TAU 2-6 and DMIN
+lines have a negative effective Lande factor. TEMP and TAU only set the relative depths of the lines (feh_lines.depths):
+the 1200 K layer matched the relative depths of the FeH lines in the observed I best among 1000-2500 K, and is not
+the temperature of the photosphere. The result hardly depends on them: at 1200 K, TAU 2-6 and DMIN
 0.03-0.1 give S/N 34-35 in V and B_l 461-481 G for the mean spectrum; hotter layers match I less well and give a
 shallower I profile (1600 K: S/N 33, 528 G; 2200 K: S/N 29, 640 G).
 

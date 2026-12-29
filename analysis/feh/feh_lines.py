@@ -3,7 +3,7 @@
 # requires-python = ">=3.10"
 # dependencies = ["numpy"]
 # ///
-"""FeH lines (F4Delta-X4Delta) in the J1228 setting: wavelengths, strengths, effective Lande factors, one-layer model.
+"""FeH lines (F4Delta-X4Delta) in the J1228 setting: wavelengths, strengths, effective Lande factors, depths for the mask.
 
 Line list: MoLLIST for 56Fe1H in ExoMol format (linelist/; Dulick et al. 2003, ApJ 594, 651; Wende et al. 2010, A&A
 523, A58; Bernath 2020, JQSRT 240, 106687), the copy of Zenodo 10.5281/zenodo.5362929 (CC-BY 4.0). Vacuum, A.
@@ -17,6 +17,10 @@ Lande factors: Afram et al. (2008, A&A 482, 387), measured in sunspot spectra (0
 - J'' <= 25.5, the range of their tables: lines beyond it are in Stokes I only.
 The factors are taken to be the same in all vibrational levels.
 
+Depths (depths), only to select and weight the lines of the LSD mask (lsd_feh.py): the LTE strengths at the
+temperature of lines(), each line a Gaussian of 6 km/s, summed into the opacity of the blended spectrum and scaled
+so that it peaks at tau; the depth of a line is 1 - exp(-its own optical depth at its centre).
+
 Branch names as in Afram et al.: the index is Omega + 1/2 (Q4: Omega = 7/2).
 
 Usage: uv run feh_lines.py      (checks the factors against Tables 2 and 3 of the paper)
@@ -29,7 +33,6 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 LIST = os.path.join(HERE, 'linelist', '56Fe-1H__MoLLIST')
 C, C2, GS = 299792.458, 1.438777, 2.00232             # km/s, cm K, electron g factor
-CZ = 4.67e-13                                         # Zeeman shift = CZ g lambda^2 B (A, G)
 JMAX = 25.5
 
 # Afram et al. (2008), Table 1: C0, C1, C2 of the levels, by Omega; F upper state, X lower state
@@ -43,7 +46,7 @@ TABLE3 = {-1: ((5.5, 8.5, 13.5, 18.5, 23.5), {0.5: (0.09, 0.10, 0.12, 0.14, 0.15
           +1: ((5.5, 10.5, 15.5, 20.5, 25.5), {0.5: (0.19, 0.15, 0.13, 0.12, 0.11), 1.5: (0.04, 0.02, 0.06, 0.10, 0.12),
                                                2.5: (0.27, 0.34, 0.41, 0.48, 0.52), 3.5: (0.48, 0.69, 0.83, 0.97, 1.05)})}
 
-# wavelength grid of the models: bins of 1 km/s, those of ../lsd/mean_spectrum.py
+# wavelength grid of the depths: bins of 1 km/s, those of ../lsd/mean_spectrum.py
 STEP, LN0 = 1.0, np.log(11150.0)
 NGRID = int((np.log(13450.0) - LN0) * C / STEP) + 2
 GRID = np.exp(LN0 + (np.arange(NGRID) + 0.5) * STEP / C)
@@ -87,24 +90,10 @@ def lines(T, wmin=11120.0, wmax=13480.0, table3=True):
                 par=np.array([levels[int(i)][4] for i in lo[k]]))
 
 
-def name(L, i):
-    """Name of line i, e.g. '0-1 Q4(3.5)e'."""
-    return (f"{L['vu'][i]:.0f}-{L['vl'][i]:.0f} {'PQR'[int(L['Ju'][i] - L['Jl'][i]) + 1]}{int(L['Ol'][i] + 0.5)}"
-            f"({L['Jl'][i]:g}){L['par'][i]}")
-
-
 def gauss(fwhm):
     """Gaussian of unit area on the velocity step of the grid; fwhm in km/s."""
     x = np.arange(-int(3 * fwhm), int(3 * fwhm) + 1) * STEP
     k = np.exp(-4 * np.log(2) * (x / fwhm)**2)
-    return k / k.sum()
-
-
-def rotation(vsini, eps=0.4):
-    """Rotation profile of unit area with linear limb darkening eps."""
-    x = np.arange(-np.ceil(vsini), np.ceil(vsini) + 1) * STEP / vsini
-    q = np.clip(1 - x**2, 0, None)
-    k = 2 * (1 - eps) * np.sqrt(q) + 0.5 * np.pi * eps * q
     return k / k.sum()
 
 
@@ -120,21 +109,6 @@ def depths(L, tau, local=6.0):
     """Central depth of each line on its own, for a peak optical depth tau of the whole blended spectrum."""
     k = gauss(local)
     return 1 - np.exp(-tau * L['s'] * k.max() / np.convolve(deposit(L['lam'], L['s']), k, 'same').max())
-
-
-def model(L, tau, vsini=30.8, local=6.0, instrument=6.0):
-    """Disc-averaged Stokes I/Ic, and V/Ic per gauss of longitudinal field, on GRID (stellar rest frame).
-
-    One absorbing layer, I = exp(-t), with t scaled to a peak of tau; local and instrument are Gaussian FWHM (km/s).
-    Weak field: V = -CZ B g lambda^2 dI/dlambda, where g is the mean over the blended lines weighted by their opacity."""
-    k = gauss(local)
-    t = np.convolve(deposit(L['lam'], L['s']), k, 'same')
-    f = tau / t.max()
-    tg = f * np.convolve(deposit(L['lam'], L['s'] * L['g']), k, 'same')
-    disc = np.convolve(rotation(vsini), gauss(instrument))
-    I = np.exp(-f * t)
-    V = CZ * C * GRID * I * np.gradient(tg, STEP)
-    return np.convolve(I, disc, 'same'), np.convolve(V, disc, 'same')
 
 
 def main():
